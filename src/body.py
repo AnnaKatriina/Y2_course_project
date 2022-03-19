@@ -33,6 +33,11 @@ class Body:
             self.facing = facing
             return True
 
+    def check_contacts(self):
+        pass
+        # Tarkista onko hahmoja aivastustartuntaetäisyydellä
+            # Tarkista onko hahmoilla tauti+ovatko ne aivastaneet
+
     def step(self):
         """
         Määrittää, mitä henkilö tekee jokaisella simulaation kierroksella ("step")
