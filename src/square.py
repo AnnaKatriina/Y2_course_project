@@ -10,3 +10,7 @@ class Square:
     def is_empty(self):
         # True, jos ruutu on tyhjä
         return self.body is None
+
+    def add_body(self, body):
+        if self.is_empty():
+            self.body = body
