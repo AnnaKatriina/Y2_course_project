@@ -32,3 +32,31 @@ class Body:
             self.location = location
             self.facing = facing
             return True
+
+    def step(self):
+        """
+        Määrittää, mitä henkilö tekee jokaisella simulaation kierroksella ("step")
+        """
+        # Tarkistetaan onko henkilö sairas ja päivitetään disease counter
+        if self.infected:
+            if not self.contag:
+                if self.disease_counter >= self.world.disease.incubation_period:
+                    self.contag = True
+                self.disease_counter += 1
+            # Jos henkilö on tartuttava, tarkistetaan onko henkilö päässyt tartuttavan ajan yli
+            elif self.contag:
+                if self.disease_counter >= self.world.disease.incubation_period + self.world.disease.contag_period:
+                    self.contag = False
+                    self.infected = False
+                    self.healed = True  # Toistaiseksi kaikki taudin saaneet parantuvat, tämä muutetaan ohjelman myöhemmissä versioissa
+                    self.disease_counter = 0
+                else:
+                    self.disease_counter += 1
+
+        # Määritetään erikseen metodi, joka määrittää saako hahmo taudin, jos se on terve
+        # elif not self.healed and not self.vaxxed:
+        # self.check_contacts()
+
+        # Näiden jälkeen hahmo liikkuu tai suorittaa logiikkansa mukaan tehtäviä, jotka määritellään brain-luokassa
+        # self.brain.act()
+
