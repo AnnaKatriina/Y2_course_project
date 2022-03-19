@@ -1,3 +1,5 @@
+import random
+
 class Body:
 
     def __init__(self):
@@ -6,6 +8,7 @@ class Body:
         self.contag = False     # Is the person contagious?
         self.vaxxed = False
         self.healed = False     # Onko henkilö sairastanut taudin ja parantunut siitä?
+        self.sneezed = False
         self.disease_counter = 0   # Käytetään mittaamaan sairauden kestoa kierroksissa mitattuna
         self.world = None
         self.location = None
@@ -18,6 +21,13 @@ class Body:
 
     def vaccinate(self):
         self.vaxxed = True
+
+    def sneeze(self):
+        # Vain sairastuneet aivastavat vai kaikki aivastavat?
+        # Average person sneezes 4 times a day ?!
+        sneeze_prob = 11
+        if random.random() < sneeze_prob/100:
+            self.sneezed = True
 
     def set_world(self, world, location, facing):
         """
