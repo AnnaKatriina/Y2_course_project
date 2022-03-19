@@ -5,7 +5,8 @@ class Body:
         self.infected = False   # Is the person infected?
         self.contag = False     # Is the person contagious?
         self.vaxxed = False
-        self.healed = False     # Onko henkilö sairastanut ja parantunut taudista?
+        self.healed = False     # Onko henkilö sairastanut taudin ja parantunut siitä?
+        self.disease_counter = 0   # Käytetään mittaamaan sairauden kestoa kierroksissa mitattuna
         self.world = None
         self.location = None
         self.facing = None
