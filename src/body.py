@@ -23,10 +23,9 @@ class Body:
         self.vaxxed = True
 
     def sneeze(self):
-        # Vain sairastuneet aivastavat vai kaikki aivastavat?
-        # Average person sneezes 4 times a day ?!
-        sneeze_prob = 11
-        if random.random() < sneeze_prob/100:
+        # Aivastuksen todennäköisyys:
+        sneeze_prob = 2
+        if random.random() < sneeze_prob/100:   # if-lause suoritetaan sneeze_prob todennäköisyydellä
             self.sneezed = True
 
     def set_world(self, world, location, facing):
