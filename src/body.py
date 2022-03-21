@@ -44,14 +44,21 @@ class Body:
 
     def check_contacts(self):
         pass
-        # Tarkista onko hahmoja aivastustartuntaetäisyydellä
+        # Tarkista onko hahmoja aivastustartuntaetäisyydellä:
+        # Aivastustartuntaetäisyys on kaksi ruutua
             # Tarkista onko hahmoilla tauti+ovatko ne aivastaneet
 
     def step(self):
         """
         Määrittää, mitä henkilö tekee jokaisella simulaation kierroksella ("step")
         """
-        # Tarkistetaan onko henkilö sairas ja päivitetään disease counter
+        # Aivastus on "voimassa" yhden kierroksen. Jos hahmo on aivastanut viime kierroksella,
+        # Aivastus "nollataan"
+        if self.sneezed:
+            self.sneezed = False
+        # Aivastus jollakin todennäköisyydellä
+        self.sneeze()
+        # Tarkistetaan onko henkilö sairas ja tartuttava ja päivitetään disease counter
         if self.infected:
             if not self.contag:
                 if self.disease_counter >= self.world.disease.incubation_period:
