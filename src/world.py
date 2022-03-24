@@ -16,9 +16,28 @@ class World:
         self.disease = disease    # simulaation sairaus, Disease-olio
 
     def get_square(self, location):
-        x = location.get_x()
-        y = location.get_y()
-        return self.squares[x][y]
+        """
+        location: Coordinates
+        Palauttaa ruudun jos se löytyy, muuten palauttaa None
+        """
+        try:
+            x = location.get_x()
+            y = location.get_y()
+            return self.squares[x][y]
+        except IndexError:
+            return None
+
+    def contains_coordinates(self, coordinates):
+        """
+        Tarkistaa, että annetut koordinaatit ovat maailmassa
+        """
+        x = coordinates.get_x()
+        y = coordinates.get_y()
+        if x >= 0 and y >= 0 and self.get_square(coordinates):
+            return True
+        else:
+            return False
+
 
     def add_person(self, body, location, facing):
         if body.set_world(self, location, facing):
