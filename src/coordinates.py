@@ -15,11 +15,17 @@ class Coordinates:
         return self.y
 
     def get_adjacent(self, distance):
-        # Palauttaa kaikki koordinaatit, jotka ovat vähintään distance etäisyydellä näistä koordinaateista
-        # Distance ilmoitettava ruuduissa (int, > 0)
+        """
+        distance: ruutujen määrä (int, > 0)
+        Palauttaa listan joka sisältää kaikki koordinaatit, jotka ovat vähintään distance etäisyydellä näistä koordinaateista
+        Listassa ei pitäisi olla negatiivisia koordinaatteja.
+        """
+
         adjacent_coords = []
-        # Muodostetaan koordinaatit järjestyksessä niin, että edetään riveittäin "keskeltä" ylös ja alas:
-        # x pysyy samana, eli edetään samassa sarakkeessa kuin alkuperäiset koordinaatit:
+
+        # Lisätään koordinaatit listaan järjestyksessä niin, että edetään riveittäin "keskeltä" ylös ja alas
+        # x pysyy samana, lisää koordinaatit jotka ovat samassa sarakkeessa:
+
         for i in range(1, distance+1):
             new_coords = Coordinates(self.get_x(), self.get_y() + i)
             adjacent_coords.append(new_coords)
@@ -27,8 +33,10 @@ class Coordinates:
             if self.get_y() - i >= 0:
                 new_coords = Coordinates(self.get_x(), self.get_y() - i)
                 adjacent_coords.append(new_coords)
-        # y ei vaihdu, x vaihtuu:
-        # Eli sama rivi, jossa alkuperäiset koordinaatit
+
+        # y pysyy samana, x vaihtuu
+        # Lisää koordinaatit jotka ovat samassa rivissä:
+
         for i in range(1, distance+1):
             new_coords = Coordinates(self.get_x() + i, self.get_y())
             adjacent_coords.append(new_coords)
@@ -36,7 +44,9 @@ class Coordinates:
             if self.get_x()-i >= 0:
                 new_coords = Coordinates(self.get_x()-i, self.get_y())
                 adjacent_coords.append(new_coords)
-        # y suurenee, eli rivit alkup. koord. alapuolella
+
+        # y suurenee, eli rivit alkup. koord. alapuolelta
+
         for i in range(1, distance+1):
             new_y = self.get_y() + i
             for j in range(1, distance+1):
@@ -46,7 +56,9 @@ class Coordinates:
                 if self.get_x()-j >= 0:
                     new_coords = Coordinates(self.get_x()-j, new_y)
                     adjacent_coords.append(new_coords)
-        # y pienenee, eli rivit alkup. koord. yläpuolella
+
+        # y pienenee, eli rivit alkup. koord. yläpuolelta
+
         for i in range(1, distance+1):
             if self.get_y() - i >= 0:
                 new_y = self.get_y() - i
@@ -58,6 +70,7 @@ class Coordinates:
                         new_coords = Coordinates(self.get_x()-j, new_y)
                         adjacent_coords.append(new_coords)
 
+        # Palautetaan lista, joka sisältää viereiset koordinaatit (ei alkuperäisiä koordinaatteja)
         return adjacent_coords
 
 
