@@ -11,7 +11,7 @@ class Body:
         self.sneezed = False
         self.disease_counter = 0   # Käytetään mittaamaan sairauden kestoa kierroksissa mitattuna
         self.world = None
-        self.location = None
+        self.location = None # Coordinates
         self.facing = None
 
     def infect(self):
@@ -43,10 +43,19 @@ class Body:
             return True
 
     def check_contacts(self):
-        pass
         # Tarkista onko hahmoja aivastustartuntaetäisyydellä:
         # Aivastustartuntaetäisyys on kaksi ruutua
+        # Muista tarkistaa, että koordinaateilla olevat ruudut ovat maailmassa!
+        # looppi koordinaattien muuttamiseksi ruuduiksi
+        coordinates_list = self.location.get_adjacent(2)
+        for location in coordinates_list:
+            pass
+            # self.world.contains()
             # Tarkista onko hahmoilla tauti+ovatko ne aivastaneet
+            # Lisää todennäköisyyden tarkistaminen self.infectiin?
+            # Joka loopissa ajetaan self.infect tietyllä todennäköisyydellä uudestaan, jolloin
+            # todennäköisyys saada tauti kasvaa, kun lähellä on monta tartuttavaa hahmoa
+        # Tämän jälkeen tarkista onko hahmoja tartuntaetäisyydellä (1 ruutu)
 
     def step(self):
         """
@@ -75,6 +84,7 @@ class Body:
                     self.disease_counter += 1
 
         # Määritetään erikseen metodi, joka määrittää saako hahmo taudin, jos se on terve
+        # Tarkistetaan tässä, voiko hahmo saada taudin:
         # elif not self.healed and not self.vaxxed:
         # self.check_contacts()
 
