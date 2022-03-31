@@ -1,5 +1,6 @@
 import random
 
+
 class Body:
 
     def __init__(self):
@@ -11,8 +12,8 @@ class Body:
         self.sneezed = False
         self.disease_counter = 0   # Käytetään mittaamaan sairauden kestoa kierroksissa mitattuna
         self.world = None
-        self.location = None # Coordinates
-        self.facing = None
+        self.location = None    # Coordinates
+        self.facing = None      # Direction-luokasta
 
     def infect(self):
         # Parantuneet tai rokotetut eivät voi saada tautia
