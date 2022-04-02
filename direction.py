@@ -4,3 +4,11 @@ class Direction:
     EAST = (1, 0)
     SOUTH = (0, 1)
     WEST = (-1, 0)
+
+    @staticmethod
+    def get_distance_step_x(self, direction):
+        return direction[0]
+
+    @staticmethod
+    def get_distance_step_y(self, direction):
+        return direction[1]
