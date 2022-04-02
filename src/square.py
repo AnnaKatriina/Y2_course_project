@@ -14,3 +14,6 @@ class Square:
     def add_body(self, body):
         if self.is_empty():
             self.body = body
+
+    def remove_body(self):
+        self.body = None
