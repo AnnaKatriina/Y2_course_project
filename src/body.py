@@ -4,10 +4,10 @@ import random
 class Body:
 
     def __init__(self):
-        self.brain = None
+        self.brain = None       # Brain-olio
         self.infected = False   # Is the person infected?
         self.contag = False     # Is the person contagious?
-        self.vaxxed = False
+        self.vaxxed = False     # Is the person vaccinated?
         self.healed = False     # Onko henkilö sairastanut taudin ja parantunut siitä?
         self.sneezed = False
         self.disease_counter = 0   # Käytetään mittaamaan sairauden kestoa kierroksissa mitattuna
@@ -42,6 +42,13 @@ class Body:
             self.location = location
             self.facing = facing
             return True
+
+    def set_brain(self, brain):
+        """
+        Lisää hahmolle "aivot" eli AI:n, joka kontrolloi hahmoa
+        """
+        self.brain = brain
+
 
     def check_contacts(self):
         # Tarkista onko hahmoja aivastustartuntaetäisyydellä:
