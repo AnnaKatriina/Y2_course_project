@@ -14,6 +14,20 @@ class Coordinates:
     def get_y(self):
         return self.y
 
+    def get_coords_in_direction(self, distance, direction):
+        """
+        Palauttaa koordinaatit, jotka ovat tietyllä etäisyydellä (distance)
+        tietyssä suunnassa (direction).
+
+        Distance ilmoitettava ruuduissa (int)
+        """
+        old_x = self.get_x()
+        old_y = self.get_y()
+        distance_step_x = direction.get_distance_step_x(direction)
+        distance_step_y = direction.get_distance_step_y(direction)
+        new_coords = Coordinates(old_x+distance_step_x * distance, old_y+distance_step_y * distance)
+        return new_coords
+
     def get_adjacent(self, distance):
         """
         distance: ruutujen määrä (int, > 0)
