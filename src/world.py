@@ -38,10 +38,15 @@ class World:
         else:
             return False
 
-
     def add_person(self, body, location, facing):
         if body.set_world(self, location, facing):
             self.people.append(body)
             self.get_square(location).add_body(body) # se, onko ruutu vapaana, tarkistetaan set_worldissa
         else:
             return False
+
+    def remove_person(self, body):
+        """
+        Henkilö poistetaan simulaatiosta, jos tämä on saanut taudin ja menehtynyt.
+        """
+        self.people.remove(body)
