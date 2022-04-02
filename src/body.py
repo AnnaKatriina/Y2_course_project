@@ -1,5 +1,5 @@
 import random
-
+from coordinates import Coordinates
 
 class Body:
 
@@ -49,6 +49,27 @@ class Body:
         """
         self.brain = brain
 
+    def move(self, distance, direction):
+        """
+        Liikuttaa hahmoa tiettyyn suuntaan, jos se on mahdollista. Palauttaa True, jos
+        hahmo liikkuu onnistuneesti, ja False, jos se jää paikalleen.
+
+        """
+        new_coords = self.location.get_coords_in_direction(distance, direction)
+        # Tarkistetaan, onko ruutu maailmassa:
+        if self.world.get_square(new_coords):
+            new_square = self.world.get_square(new_coords)
+            # Tarkistetaan, onko se tyhjä:
+            if new_square.is_empty():
+                # Poistetaan hahmo vanhasta ruudusta
+                old_square = self.world.get_square(self.location)
+                old_square.remove_body()
+                # Lisätään se uuteen ruutuun
+                new_square.add_body(self)
+                self.location = new_coords
+                return True
+        else:
+            return False
 
     def check_contacts(self):
         # Tarkista onko hahmoja aivastustartuntaetäisyydellä:
