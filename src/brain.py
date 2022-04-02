@@ -13,5 +13,5 @@ class Brain(Body):
     def __init__(self, body):
         self.body = body
 
-    def move(self):
+    def move_body(self):
         pass
