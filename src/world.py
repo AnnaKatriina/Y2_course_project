@@ -29,7 +29,9 @@ class World:
 
     def contains_coordinates(self, coordinates):
         """
-        Tarkistaa, että annetut koordinaatit ovat maailmassa
+        Tarkistaa, että annetut koordinaatit ovat maailmassa.
+
+        Tarkistaa, ettei squares-listasta yritetä etsiä ruutuja negatiivisilla indekseillä.
         """
         x = coordinates.get_x()
         y = coordinates.get_y()
