@@ -1,9 +1,10 @@
 import random
 from coordinates import Coordinates
 
+
 class Body:
 
-    def __init__(self):
+    def __init__(self, seed):
         self.brain = None       # Brain-olio
         self.infected = False   # Is the person infected?
         self.contag = False     # Is the person contagious?
@@ -14,6 +15,7 @@ class Body:
         self.world = None
         self.location = None    # Coordinates
         self.facing = None      # Direction-luokasta
+        self.random = random.Random(seed)   # Asetetaan random seed
 
     def infect(self):
         # Parantuneet tai rokotetut eivät voi saada tautia
@@ -25,8 +27,8 @@ class Body:
 
     def sneeze(self):
         # Aivastuksen todennäköisyys:
-        sneeze_prob = 2
-        if random.random() < sneeze_prob/100:   # if-lause suoritetaan sneeze_prob todennäköisyydellä
+        sneeze_prob = 2     # %
+        if self.random.random() <= sneeze_prob/100:   # if-lause suoritetaan sneeze_prob todennäköisyydellä
             self.sneezed = True
 
     def set_world(self, world, location, facing):
@@ -107,8 +109,16 @@ class Body:
                 if self.disease_counter >= self.world.disease.incubation_period + self.world.disease.contag_period:
                     self.contag = False
                     self.infected = False
-                    self.healed = True  # Toistaiseksi kaikki taudin saaneet parantuvat, tämä muutetaan ohjelman myöhemmissä versioissa
-                    self.disease_counter = 0
+                    # Tarkistetaan, parantuuko vai menehtyykö sairastunut henkilö:
+                    fatality_rate = self.world.disease.case_fatality_rate
+                    if self.random.random() <= fatality_rate / 100:
+                        # Poistetaan hahmo simulaatiosta
+                        square = self.world.get_square(self.location)
+                        square.remove_body()
+                        self.world.remove_person(self)
+                    else:
+                        self.healed = True
+                        self.disease_counter = 0
                 else:
                     self.disease_counter += 1
 
