@@ -59,7 +59,7 @@ class Body:
         """
         new_coords = self.location.get_coords_in_direction(distance, direction)
         # Tarkistetaan, onko ruutu maailmassa:
-        if self.world.get_square(new_coords):
+        if self.world.contains_coordinates(new_coords):
             new_square = self.world.get_square(new_coords)
             # Tarkistetaan, onko se tyhjä:
             if new_square.is_empty():
