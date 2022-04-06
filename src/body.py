@@ -91,9 +91,12 @@ class Body:
     def step(self):
         """
         Määrittää, mitä henkilö tekee jokaisella simulaation kierroksella ("step")
+
+        Palauttaa False, jos henkilö on kuollut kierroksen aikana, ja True, jos se voi yrittää liikkua
+        maailmassa.
         """
         # Aivastus on "voimassa" yhden kierroksen. Jos hahmo on aivastanut viime kierroksella,
-        # Aivastus "nollataan"
+        # aivastus "nollataan"
         if self.sneezed:
             self.sneezed = False
         # Aivastus jollakin todennäköisyydellä
@@ -116,6 +119,7 @@ class Body:
                         square = self.world.get_square(self.location)
                         square.remove_body()
                         self.world.remove_person(self)
+                        return False
                     else:
                         self.healed = True
                         self.disease_counter = 0
@@ -127,6 +131,6 @@ class Body:
         # elif not self.healed and not self.vaxxed:
         # self.check_contacts()
 
-        # Näiden jälkeen hahmo liikkuu tai suorittaa logiikkansa mukaan tehtäviä, jotka määritellään brain-luokassa
-        # self.brain.act()
-
+        # Tämän jälkeen hahmo voi liikkua aivojen määräämän logiikan mukaan.
+        self.brain.move_body()
+        return True
