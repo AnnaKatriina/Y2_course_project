@@ -52,3 +52,16 @@ class World:
         Henkilö poistetaan simulaatiosta, jos tämä on saanut taudin ja menehtynyt.
         """
         self.people.remove(body)
+
+    def one_round(self):
+        """
+        Metodi käy kaikki maailman hahmot läpi kerran ja ajaa niiden step-metodin.
+        """
+        n_people = len(self.people)
+        i = 0
+        while i < n_people:
+            if not self.people[i].step():
+                # Hahmo indeksillä i on poistettu maailmasta
+                n_people -= 1
+            else:
+                i += 1
