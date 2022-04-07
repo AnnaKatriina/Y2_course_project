@@ -6,3 +6,5 @@ class Disease():
         self.infect_prob = infect_prob              # Tartunnan todennäköisyys
         self.case_fatality_rate = case_fatality_rate    # Kuoleman todennäköisyys: https://en.wikipedia.org/wiki/Case_fatality_rate
 
+    def get_infect_prob(self):
+        return self.infect_prob
