@@ -15,5 +15,8 @@ class Square:
         if self.is_empty():
             self.body = body
 
+    def get_body(self):
+        return self.body
+
     def remove_body(self):
         self.body = None
