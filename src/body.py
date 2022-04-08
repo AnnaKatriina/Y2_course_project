@@ -116,8 +116,8 @@ class Body:
         """
         Määrittää, mitä henkilö tekee jokaisella simulaation kierroksella ("step")
 
-        Palauttaa False, jos henkilö on kuollut kierroksen aikana, ja True, jos se voi yrittää liikkua
-        maailmassa.
+        Palauttaa False, jos henkilö on kuollut kierroksen aikana, ja True, jos se voi
+        yrittää liikkua maailmassa.
         """
         # Aivastus on "voimassa" yhden kierroksen. Jos hahmo on aivastanut viime kierroksella,
         # aivastus "nollataan"
@@ -150,10 +150,9 @@ class Body:
                 else:
                     self.disease_counter += 1
 
-        # Määritetään erikseen metodi, joka määrittää saako hahmo taudin, jos se on terve
-        # Tarkistetaan tässä, voiko hahmo saada taudin:
-        # elif not self.healed and not self.vaxxed:
-        # self.check_contacts()
+        # Tarkistetaan tässä, voiko henkilö saada taudin:
+        elif not self.healed and not self.vaxxed:
+            self.check_contacts()
 
         # Tämän jälkeen hahmo voi liikkua aivojen määräämän logiikan mukaan.
         self.brain.move_body()
