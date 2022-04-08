@@ -14,5 +14,5 @@ class Direction:
         return direction[1]
 
     @staticmethod
-    def get_direction_list(self):
+    def get_direction_list():
         return [Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST]
