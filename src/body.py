@@ -18,9 +18,11 @@ class Body:
         self.random = random.Random(seed)   # Asetetaan random seed
 
     def infect(self):
-        # Parantuneet tai rokotetut eivät voi saada tautia
-        if not self.vaxxed and not self.healed and not self.infected:
-            self.infected = True
+        infect_prob = self.world.disease.get_infect_prob()
+        # Parantuneet tai rokotetut eivät voi saada tautia:
+        if not self.infected and not self.healed and not self.vaxxed:
+            if self.random.random() <= infect_prob/100:
+                self.infected = True
 
     def vaccinate(self):
         self.vaxxed = True
@@ -30,6 +32,12 @@ class Body:
         sneeze_prob = 2     # %
         if self.random.random() <= sneeze_prob/100:   # if-lause suoritetaan sneeze_prob todennäköisyydellä
             self.sneezed = True
+
+    def has_sneezed(self):
+        return self.sneezed
+
+    def is_contagious(self):
+        return self.contag
 
     def set_world(self, world, location, facing):
         """
@@ -74,19 +82,35 @@ class Body:
             return False
 
     def check_contacts(self):
-        # Tarkista onko hahmoja aivastustartuntaetäisyydellä:
-        # Aivastustartuntaetäisyys on kaksi ruutua
-        # Muista tarkistaa, että koordinaateilla olevat ruudut ovat maailmassa!
-        # looppi koordinaattien muuttamiseksi ruuduiksi
+        """
+        Tarkistaa, onko hahmon lähellä tartuttavia hahmoja. Jos tartuttavia hahmoja löytyy,
+        hahmo saa taudin tietyllä todennäköisyydellä.
+
+        Joka loopissa infect-metodi ajetaan uudestaan, jolloin
+        todennäköisyys saada tauti kasvaa, kun lähellä on monta tartuttavaa hahmoa.
+
+        Tarkistetaan hahmot sekä aivastus- että lähikontaktietäisyydellä
+        (2 ruutua ja 1 ruutu)
+        """
+        # Tarkistetaan onko hahmoja aivastustartuntaetäisyydellä (2 ruutua):
         coordinates_list = self.location.get_adjacent(2)
         for location in coordinates_list:
-            pass
-            # self.world.contains()
-            # Tarkista onko hahmoilla tauti+ovatko ne aivastaneet
-            # Lisää todennäköisyyden tarkistaminen self.infectiin?
-            # Joka loopissa ajetaan self.infect tietyllä todennäköisyydellä uudestaan, jolloin
-            # todennäköisyys saada tauti kasvaa, kun lähellä on monta tartuttavaa hahmoa
-        # Tämän jälkeen tarkista onko hahmoja tartuntaetäisyydellä (1 ruutu)
+            if self.world.contains_coordinates(location):
+                square = self.world.get_square(location)
+                if not square.is_empty():
+                    person = square.get_body()
+                    if person.has_sneezed() and person.is_contagious():
+                        self.infect()
+
+        # Tarkistetaan onko hahmoja kontaktitartuntaetäisyydellä (1 ruutu):
+        coordinates_list_2 = self.location.get_adjacent(1)
+        for location in coordinates_list_2:
+            if self.world.contains_coordinates(location):
+                square = self.world.get_square(location)
+                if not square.is_empty():
+                    person = square.get_body()
+                    if person.is_contagious():
+                        self.infect()
 
     def step(self):
         """
