@@ -12,3 +12,7 @@ class Direction:
     @staticmethod
     def get_distance_step_y(self, direction):
         return direction[1]
+
+    @staticmethod
+    def get_direction_list(self):
+        return [Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST]
