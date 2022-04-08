@@ -18,6 +18,6 @@ class Careless(Brain):
         self.random = random.Random(seed)
 
     def move_body(self):
-        direction_list = [Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST]
+        direction_list = Direction.get_direction_list()
         new_direction = self.random.choice(direction_list)
         self.body.move(1, new_direction)
