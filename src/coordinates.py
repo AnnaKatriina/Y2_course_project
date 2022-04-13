@@ -87,4 +87,11 @@ class Coordinates:
         # Palautetaan lista, joka sisältää viereiset koordinaatit (ei alkuperäisiä koordinaatteja)
         return adjacent_coords
 
+    def __str__(self):
+        """
+        Testausta varten.
+        Palauttaa koordinaatit tekstinä muodossa (x, y).
+        """
+        return '({:.0f}, {:.0f})'.format(self.get_x(), self.get_y())
+
 
