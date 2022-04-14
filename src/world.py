@@ -15,6 +15,12 @@ class World:
         self.turn = 0               # indeksi, joka määrää minkä hahmon on "vuoro" liikkua
         self.disease = disease    # simulaation sairaus, Disease-olio
 
+    def get_width(self):
+        return self.width
+
+    def get_height(self):
+        return self.height
+
     def get_square(self, location):
         """
         location: Coordinates
