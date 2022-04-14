@@ -39,6 +39,9 @@ class Body:
     def is_contagious(self):
         return self.contag
 
+    def get_location(self):
+        return self.location
+
     def set_world(self, world, location, facing):
         """
         Asettaa hahmolle maailman.
