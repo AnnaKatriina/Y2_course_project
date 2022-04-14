@@ -4,11 +4,11 @@ from disease import Disease
 
 class World:
 
-    def __init__(self, disease):
+    def __init__(self, disease, width, height):
         # Maailman korkeus ja leveys ovat vakioita
         # Ilmoitetaan ruutujen määränä
-        self.width = 15
-        self.height = 15
+        self.width = width
+        self.height = height
         # Alustetaan maailman ruudut kaksiuloitteisena listana:
         self.squares = [[Square() for j in range(self.height)] for i in range(self.width)]
         self.people = []            # maailmassa olevat hahmot
