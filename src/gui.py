@@ -68,3 +68,10 @@ class GUI(QtWidgets.QMainWindow):
                 self.scene.addItem(graphic_item)
                 self.added_people.append(body)
                 self.added_graphics_items.append(graphic_item)
+
+    def get_graphics_items(self):
+        return self.added_graphics_items
+
+    def update_all_people(self):
+        for item in self.get_graphics_items():
+            item.updateAll()
