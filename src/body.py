@@ -39,6 +39,12 @@ class Body:
     def is_contagious(self):
         return self.contag
 
+    def is_vaxxed(self):
+        return self.vaxxed
+
+    def is_infected(self):
+        return self.infected
+
     def get_location(self):
         return self.location
 
