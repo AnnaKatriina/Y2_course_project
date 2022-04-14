@@ -3,7 +3,7 @@ from PyQt5 import QtWidgets, QtCore, QtGui
 
 class GUI(QtWidgets.QMainWindow):
 
-    def __init__(self):
+    def __init__(self, world, square_size):
         super().__init__()
         self.setCentralWidget(QtWidgets.QWidget())
 
@@ -11,21 +11,26 @@ class GUI(QtWidgets.QMainWindow):
         self.horizontal = QtWidgets.QHBoxLayout()   # Valikko ja View vierekkäin
         # Vertical layout is added inside the horizontal layout:
         self.horizontal.insertLayout(0, self.vertical)  # Valikossa napit ovat päällekkäin
-
         self.centralWidget().setLayout(self.horizontal)
+
+        self.world = world
+        self.square_size = square_size
+
         self.scene = None
         self.view = None
         self.init_window()
         self.init_buttons()
 
+        self.add_world_grid_items()
+
     def init_window(self):
         # setGeometry(left, top, width, height)
-        self.setGeometry(100, 100, 1000, 800)
+        self.setGeometry(100, 100, 1000, 900)
         self.setWindowTitle("Tartuntatautisimulaatio")
         self.show()
 
         self.scene = QtWidgets.QGraphicsScene()
-        self.scene.setSceneRect(0, 0, 500, 500)
+        self.scene.setSceneRect(0, 0, 1000, 800)
 
         self.view = QtWidgets.QGraphicsView(self.scene, self)
         self.view.adjustSize()
@@ -37,3 +42,16 @@ class GUI(QtWidgets.QMainWindow):
         self.test_button = QtWidgets.QPushButton("Paina tästä")
         #self.test_button.clicked.connect(lambda: self.game.switch_item_type(0))
         self.vertical.addWidget(self.test_button)
+
+    def add_world_grid_items(self):
+
+        for i in range(self.world.get_width()):
+            for j in range(self.world.get_height()):
+                # lisää ruutu
+                x = i * self.square_size
+                y = j * self.square_size
+                square = QtWidgets.QGraphicsRectItem(x, y, self.square_size, self.square_size)
+                color = QtGui.QColor(245, 245, 245)
+                brush = QtGui.QBrush(color)
+                square.setBrush(brush)
+                self.scene.addItem(square)
