@@ -27,10 +27,29 @@ class BodyGraphicsItem(QtWidgets.QGraphicsEllipseItem):
         location, direction and status of the parent robot.
         """
         self.updatePosition()
-        # self.updateColor()
+        self.updateColor()
 
     def updatePosition(self):
         location = self.body.get_location()
         x = location.get_x()
         y = location.get_y()
         self.setPos(x * self.square_size, y * self.square_size)
+
+    def updateColor(self):
+        # Muuta värikoodit!
+        if self.body.is_vaxxed():
+            color = QtGui.QColor(255, 0, 0)
+            brush = QtGui.QBrush(color)
+            self.setBrush(brush)
+        elif self.body.is_contagious():
+            color = QtGui.QColor(255, 255, 0)
+            brush = QtGui.QBrush(color)
+            self.setBrush(brush)
+        elif self.body.is_infected():
+            color = QtGui.QColor(255, 255, 0)
+            brush = QtGui.QBrush(color)
+            self.setBrush(brush)
+        else:
+            color = QtGui.QColor(0, 255, 0)
+            brush = QtGui.QBrush(color)
+            self.setBrush(brush)
