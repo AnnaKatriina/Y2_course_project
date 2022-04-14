@@ -1,4 +1,5 @@
 from PyQt5 import QtWidgets, QtCore, QtGui
+from body_graphics_item import BodyGraphicsItem
 
 
 class GUI(QtWidgets.QMainWindow):
@@ -15,6 +16,8 @@ class GUI(QtWidgets.QMainWindow):
 
         self.world = world
         self.square_size = square_size
+        self.added_people = []
+        self.added_graphics_items = []
 
         self.scene = None
         self.view = None
@@ -22,6 +25,7 @@ class GUI(QtWidgets.QMainWindow):
         self.init_buttons()
 
         self.add_world_grid_items()
+        self.add_body_graphics_items()
 
     def init_window(self):
         # setGeometry(left, top, width, height)
@@ -55,3 +59,12 @@ class GUI(QtWidgets.QMainWindow):
                 brush = QtGui.QBrush(color)
                 square.setBrush(brush)
                 self.scene.addItem(square)
+
+    def add_body_graphics_items(self):
+
+        for body in self.world.people:
+            if body not in self.added_people:
+                graphic_item = BodyGraphicsItem(body, square_size=self.square_size)
+                self.scene.addItem(graphic_item)
+                self.added_people.append(body)
+                self.added_graphics_items.append(graphic_item)
