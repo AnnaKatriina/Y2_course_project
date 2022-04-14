@@ -15,7 +15,7 @@ class Test(unittest.TestCase):
         disease = Disease(incubation_period=1, contag_period=3, infect_prob=50,
                           case_fatality_rate=50)
 
-        self.test_world = World(disease)
+        self.test_world = World(disease, 15, 15)
 
         first_location = Coordinates(0, 0)
         first_body = Body(42)
@@ -43,6 +43,26 @@ class Test(unittest.TestCase):
             expected_strings.append(string)
 
         self.assertCountEqual(adjacent_strings, expected_strings)
+
+    def test_get_square(self):
+        """
+        Get_squaren tulee palauttaa False, jos koordinaatit ylittyvät (ei ota huomioon neg. koordinaatteja)
+        Maailman koko on 15x15 ruutua, joten oikean alakulman koordinaatit ovat (14, 14)
+        """
+        location = Coordinates(14, 15)
+        self.assertFalse(self.test_world.get_square(location))
+
+    def test_contains(self):
+        """
+        Metodi contains_coordinates tarkistaa, ovatko koordinaatit maailmassa.
+        Negatiiviset koordinaatit ovat maailman ulkopuolella, joten contains_coordinates-metodin
+        täytyy tarkistaa, ettei listaa yritetä indeksoida negatiivisilla arvoilla.
+
+        """
+        location = Coordinates(-3, -4)
+        next_location = Coordinates(15, 13)
+        self.assertFalse(self.test_world.contains_coordinates(location))
+        self.assertFalse(self.test_world.contains_coordinates(next_location))
 
 
 if __name__ == "__main__":
