@@ -12,7 +12,7 @@ from coordinates import Coordinates
 
 
 def main():
-    disease = Disease(incubation_period=1, contag_period=3, infect_prob=50, case_fatality_rate=50)
+    disease = Disease(incubation_period=1, contag_period=3, infect_prob=100, case_fatality_rate=50)
     world = World(disease, 15, 15)
 
     first_location = Coordinates(0, 0)
@@ -21,10 +21,18 @@ def main():
     first_body.set_brain(first_brain)
     world.add_person(first_body, first_location, Direction.SOUTH)
 
+    second_location = Coordinates(1, 2)
+    second_body = Body(52)
+    second_brain = Careless(second_body, 52)
+    second_body.set_brain(second_brain)
+    world.add_person(second_body, second_location, Direction.WEST)
+    second_body.infect()
+
+    # Testaamista varten: hahmot ovat vierekkäisissä ruuduissa, kun kierroksia on kulunut kolme
+
     global app
     app = QApplication(sys.argv)
     gui = GUI(world, 50)
-
 
     sys.exit(app.exec_())
 
