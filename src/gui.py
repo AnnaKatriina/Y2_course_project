@@ -27,6 +27,10 @@ class GUI(QtWidgets.QMainWindow):
         self.add_world_grid_items()
         self.add_body_graphics_items()
 
+        self.timer = QtCore.QTimer()
+        self.timer.timeout.connect(self.update_all_people)
+        self.timer.start(10)  # Millisekuntia
+
     def init_window(self):
         # setGeometry(left, top, width, height)
         self.setGeometry(100, 100, 1000, 900)
@@ -43,8 +47,8 @@ class GUI(QtWidgets.QMainWindow):
 
     def init_buttons(self):
 
-        self.test_button = QtWidgets.QPushButton("Paina tästä")
-        #self.test_button.clicked.connect(lambda: self.game.switch_item_type(0))
+        self.test_button = QtWidgets.QPushButton("Uusi kierros")
+        self.test_button.clicked.connect(self.world.one_round)
         self.vertical.addWidget(self.test_button)
 
     def add_world_grid_items(self):
