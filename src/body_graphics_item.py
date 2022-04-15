@@ -46,7 +46,7 @@ class BodyGraphicsItem(QtWidgets.QGraphicsEllipseItem):
             brush = QtGui.QBrush(color)
             self.setBrush(brush)
         elif self.body.is_infected():
-            color = QtGui.QColor(255, 255, 0)
+            color = QtGui.QColor(153, 0, 76)
             brush = QtGui.QBrush(color)
             self.setBrush(brush)
         else:
