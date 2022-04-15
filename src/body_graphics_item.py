@@ -36,20 +36,19 @@ class BodyGraphicsItem(QtWidgets.QGraphicsEllipseItem):
         self.setPos(x * self.square_size, y * self.square_size)
 
     def updateColor(self):
-        # Muuta värikoodit!
         if self.body.is_vaxxed():
-            color = QtGui.QColor(255, 0, 0)
+            color = QtGui.QColor(255, 255, 153) # keltainen
             brush = QtGui.QBrush(color)
             self.setBrush(brush)
         elif self.body.is_contagious():
-            color = QtGui.QColor(255, 255, 0)
+            color = QtGui.QColor(76, 153, 0)    # vihreä
             brush = QtGui.QBrush(color)
             self.setBrush(brush)
         elif self.body.is_infected():
-            color = QtGui.QColor(153, 0, 76)
+            color = QtGui.QColor(153, 0, 76)    # tummanpunainen
             brush = QtGui.QBrush(color)
             self.setBrush(brush)
         else:
-            color = QtGui.QColor(0, 255, 0)
+            color = QtGui.QColor(0, 76, 153)    # sininen
             brush = QtGui.QBrush(color)
             self.setBrush(brush)
