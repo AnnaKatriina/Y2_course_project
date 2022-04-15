@@ -1,26 +1,28 @@
 # Y2_2022_80100 Tartuntatauti
 
-## Checkpoint1
+## Checkpoint2
 
 ## Tämänhetkiset ominaisuudet
 
  - Ohjelmassa on toteutettu erilaisia luokkia, jotka kuvaavat simulaation osa-alueita. Pohjana on käytetty 
-   joiltakin osin harjoituksien robottimaailmaa. 
-   
-- Luokka World kuvaa simulaation maailmaa, Square ruutuja, joista maailma koostuu, Coordinates 
-  näiden ruutujen koordinaatteja, Disease simulaation sairautta ja Body simulaation hahmoja. 
-  Seuraavaksi olisi tarkoitus toteuttaa hahmojen toimintalogiikkaa kuvaava Brain-luokka. 
+   joiltakin osin harjoituksien robottimaailmaa.
    
  - Ohjelman luokissa on erilaisia metodeja, joilla voidaan esim. hakea viereisiä koordinaatteja, muuttaa 
-   hahmon attribuutteja tai asettaa hahmo maailmaan. 
+   hahmon attribuutteja tai asettaa hahmo maailmaan.
+   
+- Simulaatiossa on tällä hetkellä yksi hahmotyyppi (Careless-luokka), joka liikkuu tilassa satunnaisesti. 
+- Hahmojen värikoodit ovat: sininen - terve, tummanpunainen - sairastunut, vihreä - tartuttava, keltainen - rokotettu
+- Kuolleet hahmot jäävät toistaiseksi simulaatioon paikoilleen (tarkoituksena on, että ne poistuvat näkymästä)
 
  ## Käyttöohje
 
- - Ohjelmaa ei voi vielä ajaa
+ - Ohjelman voi ajaa, mutta siinä ei ole vielä kaikkia suunniteltuja toiminnallisuuksia. 
+   Käyttäjä ei voi vielä alustaa simulaatiota itse.
+-  Ohjelma käynnistetään ajamalla tiedosto main.py. Simulaatiossa on valmiina kaksi hahmoa, joista toisella on
+aluksi tartuntatauti. Simulaation kierroksia voi läpikäydä klikkaamalla "Uusi kierros".
 
  ## Aikataulu
 
- - Projektiin on käytetty aikaa noin kymmenen tuntia
- - Pääsin aloittamaan projektin noin 2 viikkoa suunnitellun aloitusajankohdan jälkeen sairastelun takia. 
-   Projekti on kuitenkin sellaisessa vaiheessa, että aikataulun kirimisestä ei pitäisi muodostua ongelmaa. 
-   Seuraavat askeleet ovat tiedossa ja haastavat kohdat tulevat eteen todennäköisesti vasta myöhemmin. 
+ - Projektiin on käytetty aikaa noin 20 tuntia
+- Seuraavaksi on tarkoitus hioa graafista käyttöliittymää ja simulaation alustusta sekä toteuttaa loput hahmotyypit
+ 
