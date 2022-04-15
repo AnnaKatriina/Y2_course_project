@@ -1,3 +1,6 @@
+from direction import Direction
+
+
 class Coordinates:
 
     """
@@ -23,8 +26,8 @@ class Coordinates:
         """
         old_x = self.get_x()
         old_y = self.get_y()
-        distance_step_x = direction.get_distance_step_x(direction)
-        distance_step_y = direction.get_distance_step_y(direction)
+        distance_step_x = Direction.get_distance_step_x(direction)
+        distance_step_y = Direction.get_distance_step_y(direction)
         new_coords = Coordinates(old_x+distance_step_x * distance, old_y+distance_step_y * distance)
         return new_coords    # huom. new_coords voi sisältää negatiivisia arvoja
 

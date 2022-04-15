@@ -6,11 +6,11 @@ class Direction:
     WEST = (-1, 0)
 
     @staticmethod
-    def get_distance_step_x(self, direction):
+    def get_distance_step_x(direction):
         return direction[0]
 
     @staticmethod
-    def get_distance_step_y(self, direction):
+    def get_distance_step_y(direction):
         return direction[1]
 
     @staticmethod
