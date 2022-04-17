@@ -23,8 +23,7 @@ class BodyGraphicsItem(QtWidgets.QGraphicsEllipseItem):
 
     def updateAll(self):
         """
-        Updates the visual representation to correctly resemble the current
-        location, direction and status of the parent robot.
+        Päivittää hahmon paikan ja värin vastaamaan body-objektin tilaa.
         """
         self.updatePosition()
         self.updateColor()
