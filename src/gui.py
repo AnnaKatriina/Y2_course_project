@@ -93,8 +93,17 @@ class GUI(QtWidgets.QMainWindow):
         self.buttons_layout.addWidget(self.stop_button)
 
     def init_simulation(self):
-        self.start_button.setEnabled(True)
-        self.in_button.setEnabled(False)
+        # Tarkista, että kaikki kentät on hyväksytysti täytetty, muuten virheilmoitus käyttäjälle
+        # Alusta self.world
+        cont = True
+        while cont:
+            inc_period = self.incubation.text()
+            if not inc_period:
+                break
+            self.world.disease.incubation_period = int(inc_period)
+            cont = False
+            self.start_button.setEnabled(True)
+            self.in_button.setEnabled(False)
 
     def add_world_grid_items(self):
 
