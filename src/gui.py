@@ -29,7 +29,17 @@ class GUI(QtWidgets.QMainWindow):
 
         self.timer = QtCore.QTimer()
         self.timer.timeout.connect(self.update_all_people)
-        self.timer.start(10)  # Millisekuntia
+        # self.timer.start(10)  # Millisekuntia
+
+    def start_timer(self):
+        self.timer.start(1000)
+        self.start_button.setEnabled(False)
+        self.stop_button.setEnabled(True)
+
+    def stop_timer(self):
+        self.timer.stop()
+        self.start_button.setEnabled(True)
+        self.stop_button.setEnabled(False)
 
     def init_window(self):
         # setGeometry(left, top, width, height)
@@ -46,10 +56,13 @@ class GUI(QtWidgets.QMainWindow):
         self.horizontal.addWidget(self.view)
 
     def init_buttons(self):
+        self.stop_button = QtWidgets.QPushButton("Stop")
+        self.stop_button.clicked.connect(self.stop_timer)
+        self.vertical.addWidget(self.stop_button)
 
-        self.test_button = QtWidgets.QPushButton("Uusi kierros")
-        self.test_button.clicked.connect(self.world.one_round)
-        self.vertical.addWidget(self.test_button)
+        self.start_button = QtWidgets.QPushButton("Start")
+        self.start_button.clicked.connect(self.start_timer)
+        self.vertical.addWidget(self.start_button)
 
     def add_world_grid_items(self):
 
@@ -77,5 +90,6 @@ class GUI(QtWidgets.QMainWindow):
         return self.added_graphics_items
 
     def update_all_people(self):
+        self.world.one_round()
         for item in self.get_graphics_items():
             item.updateAll()
