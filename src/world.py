@@ -1,5 +1,4 @@
 from square import Square
-from disease import Disease
 
 
 class World:
@@ -71,3 +70,5 @@ class World:
                 n_people -= 1
             else:
                 i += 1
+        # Palautusarvo, joka kertoo jatkuuko simulaatio (tartuttavia jäljellä) vai ei
+        # (kaikki saaneet taudin/ei tartuttavia jäljellä)?
