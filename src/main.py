@@ -13,7 +13,7 @@ from coordinates import Coordinates
 
 def main():
     disease = Disease(incubation_period=1, contag_period=3, infect_prob=100, case_fatality_rate=50)
-    world = World(disease, 15, 15)
+    world = World(disease, 20, 20)
 
     first_location = Coordinates(0, 0)
     first_body = Body(42)
@@ -32,7 +32,7 @@ def main():
 
     global app
     app = QApplication(sys.argv)
-    gui = GUI(world, 50)
+    gui = GUI(world, 40)
 
     sys.exit(app.exec_())
 
