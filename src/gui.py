@@ -9,9 +9,19 @@ class GUI(QtWidgets.QMainWindow):
         self.setCentralWidget(QtWidgets.QWidget())
 
         self.vertical = QtWidgets.QVBoxLayout()     # Valikko
-        self.horizontal = QtWidgets.QHBoxLayout()   # Valikko ja View vierekkäin
+        self.horizontal = QtWidgets.QHBoxLayout()   # Valikko ja View vierekkäin (tämä on outer layout)
+
         # Vertical layout is added inside the horizontal layout:
-        self.horizontal.insertLayout(0, self.vertical)  # Valikossa napit ovat päällekkäin
+        self.horizontal.insertLayout(0, self.vertical)
+
+        # Valikossa ylhäällä on FormLayout ja alhaalla vertical layout
+        self.top_layout = QtWidgets.QFormLayout()
+        self.buttons_layout = QtWidgets.QVBoxLayout()
+        # Sisällytetään kenttä-layout ja painikkeet-layout valikkolayoutin sisälle:
+        self.vertical.addLayout(self.top_layout)
+        self.vertical.addLayout(self.buttons_layout)
+
+        # Ikkunan main layout:
         self.centralWidget().setLayout(self.horizontal)
 
         self.world = world
@@ -56,13 +66,35 @@ class GUI(QtWidgets.QMainWindow):
         self.horizontal.addWidget(self.view)
 
     def init_buttons(self):
-        self.stop_button = QtWidgets.QPushButton("Stop")
-        self.stop_button.clicked.connect(self.stop_timer)
-        self.vertical.addWidget(self.stop_button)
+        """
+        Simulaation alustamiseen liittyvät painikkeet ja kentät:
+        """
+        self.incubation = QtWidgets.QLineEdit()
+        self.incubation.setValidator(QtGui.QIntValidator())
+        #incubation.setMaxLength(5)
+        #incubation.setFont(QFont("Arial", 20))
+        self.top_layout.addRow("Itämisaika (kierroksia)", self.incubation)
 
+        self.in_button = QtWidgets.QPushButton("Alusta simulaatio")
+        self.in_button.clicked.connect(self.init_simulation)
+        self.buttons_layout.addWidget(self.in_button)
+
+        """
+        Simulaation aloitus- ja pysäytyspainikkeet:
+        """
         self.start_button = QtWidgets.QPushButton("Start")
         self.start_button.clicked.connect(self.start_timer)
-        self.vertical.addWidget(self.start_button)
+        self.start_button.setEnabled(False)
+        self.buttons_layout.addWidget(self.start_button)
+
+        self.stop_button = QtWidgets.QPushButton("Stop")
+        self.stop_button.clicked.connect(self.stop_timer)
+        self.stop_button.setEnabled(False)
+        self.buttons_layout.addWidget(self.stop_button)
+
+    def init_simulation(self):
+        self.start_button.setEnabled(True)
+        self.in_button.setEnabled(False)
 
     def add_world_grid_items(self):
 
