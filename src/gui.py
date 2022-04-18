@@ -67,13 +67,29 @@ class GUI(QtWidgets.QMainWindow):
 
     def init_buttons(self):
         """
-        Simulaation alustamiseen liittyvät painikkeet ja kentät:
+        Simulaation alustamiseen liittyvät kentät ja painikkeet:
         """
         self.incubation = QtWidgets.QLineEdit()
         self.incubation.setValidator(QtGui.QIntValidator())
-        #incubation.setMaxLength(5)
-        #incubation.setFont(QFont("Arial", 20))
-        self.top_layout.addRow("Itämisaika (kierroksia)", self.incubation)
+        self.incubation.validator().setRange(0, 1000)
+        self.top_layout.addRow("Itämisaika (kierrosta)", self.incubation)
+
+        self.contag = QtWidgets.QLineEdit()
+        self.contag.setValidator(QtGui.QIntValidator())
+        self.contag.validator().setRange(0, 1000)
+        self.top_layout.addRow("Tartuttavuusaika (kierrosta)", self.contag)
+
+        self.infect = QtWidgets.QLineEdit()
+        self.infect.setValidator(QtGui.QDoubleValidator())
+        self.infect.validator().setRange(0, 100)
+        self.infect.validator().setDecimals(2)
+        self.top_layout.addRow("Tartunnan todennäköisyys (%)", self.infect)
+
+        self.fatality = QtWidgets.QLineEdit()
+        self.fatality.setValidator(QtGui.QDoubleValidator())
+        self.fatality.validator().setRange(0, 100)
+        self.fatality.validator().setDecimals(2)
+        self.top_layout.addRow("Kuolleisuus (%)", self.fatality)
 
         self.in_button = QtWidgets.QPushButton("Alusta simulaatio")
         self.in_button.clicked.connect(self.init_simulation)
