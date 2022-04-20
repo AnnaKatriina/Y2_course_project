@@ -15,18 +15,18 @@ def main():
     disease = Disease(incubation_period=1, contag_period=3, infect_prob=100, case_fatality_rate=50)
     world = World(disease, 20, 20)
 
-    first_location = Coordinates(0, 0)
-    first_body = Body(42)
-    first_brain = Careless(first_body, 42)
-    first_body.set_brain(first_brain)
-    world.add_person(first_body, first_location, Direction.SOUTH)
+    #first_location = Coordinates(0, 0)
+    #first_body = Body(42)
+    #first_brain = Careless(first_body, 42)
+    #first_body.set_brain(first_brain)
+    #world.add_person(first_body, first_location, Direction.SOUTH)
 
-    second_location = Coordinates(1, 2)
-    second_body = Body(52)
-    second_brain = Careless(second_body, 52)
-    second_body.set_brain(second_brain)
-    world.add_person(second_body, second_location, Direction.WEST)
-    second_body.infect()
+    #second_location = Coordinates(1, 2)
+    #second_body = Body(52)
+    #second_brain = Careless(second_body, 52)
+    #second_body.set_brain(second_brain)
+    #world.add_person(second_body, second_location, Direction.WEST)
+    #second_body.infect()
 
     # Testaamista varten: hahmot ovat vierekkäisissä ruuduissa, kun kierroksia on kulunut kolme
 
