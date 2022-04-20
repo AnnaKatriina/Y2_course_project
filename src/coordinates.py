@@ -90,6 +90,18 @@ class Coordinates:
         # Palautetaan lista, joka sisältää viereiset koordinaatit (ei alkuperäisiä koordinaatteja)
         return adjacent_coords
 
+    @staticmethod
+    def get_all_coords(world_height, world_width):
+        """
+        Palauttaa listan, joka sisältää kaikki maailman koordinaatit.
+        """
+        coordinates_list = []
+        for i in range(world_height):
+            for j in range(world_width):
+                coord = Coordinates(j, i)
+                coordinates_list.append(coord)
+        return coordinates_list
+
     def __str__(self):
         """
         Testausta varten.
