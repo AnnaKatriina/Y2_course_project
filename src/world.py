@@ -1,11 +1,15 @@
+import random
 from square import Square
+from coordinates import Coordinates
+from body import Body
+from careless import Careless
+from direction import Direction
 
 
 class World:
 
     def __init__(self, disease, width, height):
-        # Maailman korkeus ja leveys ovat vakioita
-        # Ilmoitetaan ruutujen määränä
+        # Maailman korkeus ja leveys ilmoitetaan ruutujen määränä
         self.width = width
         self.height = height
         # Alustetaan maailman ruudut kaksiuloitteisena listana:
@@ -51,6 +55,21 @@ class World:
             self.get_square(location).add_body(body) # se, onko ruutu vapaana, tarkistetaan set_worldissa
         else:
             return False
+
+    def add_several_people(self, careless_number):
+        """
+        Alustaa simulaatioon useita hahmoja satunnaisiin sijainteihin.
+        """
+        seed = 72
+        random.seed(seed)
+        coords_list = Coordinates.get_all_coords(self.height, self.width)
+        for i in range(careless_number):
+            coordinates = random.choice(coords_list)
+            coords_list.remove(coordinates)
+            body = Body(i+42)
+            brain = Careless(body, i+42)
+            body.set_brain(brain)
+            self.add_person(body, coordinates, Direction.SOUTH)
 
     def remove_person(self, body):
         """
