@@ -35,7 +35,7 @@ class GUI(QtWidgets.QMainWindow):
         self.init_buttons()
 
         self.add_world_grid_items()
-        self.add_body_graphics_items()
+        #self.add_body_graphics_items()
 
         self.timer = QtCore.QTimer()
         self.timer.timeout.connect(self.update_all_people)
@@ -67,7 +67,7 @@ class GUI(QtWidgets.QMainWindow):
 
     def init_buttons(self):
         """
-        Simulaation alustamiseen liittyvät kentät ja painikkeet:
+        Simulaation sairauden alustamiseen liittyvät kentät ja painikkeet:
         """
         self.incubation = QtWidgets.QLineEdit()
         self.incubation.setValidator(QtGui.QIntValidator())
@@ -91,6 +91,15 @@ class GUI(QtWidgets.QMainWindow):
         self.fatality.validator().setDecimals(2)
         self.top_layout.addRow("Kuolleisuus (%)", self.fatality)
 
+        """
+        Simulaation hahmojen alustamiseen liittyvät valikot: 
+        """
+        self.careless = QtWidgets.QLineEdit()
+        self.careless.setValidator(QtGui.QIntValidator())
+        self.careless.validator().setRange(0, 40)
+        self.top_layout.addRow("Huoleton", self.careless)
+
+
         self.in_button = QtWidgets.QPushButton("Alusta simulaatio")
         self.in_button.clicked.connect(self.init_simulation)
         self.buttons_layout.addWidget(self.in_button)
@@ -109,17 +118,29 @@ class GUI(QtWidgets.QMainWindow):
         self.buttons_layout.addWidget(self.stop_button)
 
     def init_simulation(self):
-        # Tarkista, että kaikki kentät on hyväksytysti täytetty, muuten virheilmoitus käyttäjälle
-        # Alusta self.world
-        cont = True
-        while cont:
-            inc_period = self.incubation.text()
-            if not inc_period:
-                break
+        # Jos kenttiä ei ole täytetty, käytetään oletusarvoja (main.py)?
+        # Sairaus
+        inc_period = self.incubation.text()
+        if inc_period:
             self.world.disease.incubation_period = int(inc_period)
-            cont = False
-            self.start_button.setEnabled(True)
-            self.in_button.setEnabled(False)
+        con_period = self.contag.text()
+        if con_period:
+            self.world.disease.contag_period = int(con_period)
+        infect = self.infect.text()
+        if infect:
+            self.world.disease.infect_prob = float(infect)  # ei toimi jos syöte on esim 0,2-> muuta pilkku pisteeksi?
+        fatality = self.fatality.text()
+        if fatality:
+            self.world.disease.case_fatality_rate = float(fatality)
+
+        # Hahmot
+        careless_number_text = self.careless.text()
+        careless_number = int(careless_number_text)
+        self.world.add_several_people(careless_number)
+        self.add_body_graphics_items()
+
+        self.start_button.setEnabled(True)
+        self.in_button.setEnabled(False)
 
     def add_world_grid_items(self):
 
