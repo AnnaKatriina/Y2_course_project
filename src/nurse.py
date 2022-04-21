@@ -45,6 +45,7 @@ class Nurse(Brain):
                             # target found, set target
                             self.target = target
                             return True
+            # Uusi kierros i+1 ruudun päässä hahmosta, jos kohdetta ei löytynyt:
             i += 1
-        # jos targettia ei löytynyt, return False
+        # jos kohdetta ei löytynyt, return False
         return False
