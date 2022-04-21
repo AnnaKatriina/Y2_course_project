@@ -69,6 +69,10 @@ class GUI(QtWidgets.QMainWindow):
         """
         Simulaation sairauden alustamiseen liittyvät kentät ja painikkeet:
         """
+
+        title1 = QtWidgets.QLabel("Tartuntataudin ominaisuudet")
+        self.top_layout.addRow(title1)
+
         self.incubation = QtWidgets.QLineEdit()
         self.incubation.setValidator(QtGui.QIntValidator())
         self.incubation.validator().setRange(0, 1000)
@@ -94,6 +98,10 @@ class GUI(QtWidgets.QMainWindow):
         """
         Simulaation hahmojen alustamiseen liittyvät valikot: 
         """
+
+        title2 = QtWidgets.QLabel("\nSimulaation hahmot")
+        self.top_layout.addRow(title2)
+
         self.careless = QtWidgets.QLineEdit()
         self.careless.setValidator(QtGui.QIntValidator())
         self.careless.validator().setRange(0, 40)
