@@ -45,6 +45,9 @@ class Body:
     def is_infected(self):
         return self.infected
 
+    def is_healed(self):
+        return self.healed
+
     def get_location(self):
         return self.location
 
