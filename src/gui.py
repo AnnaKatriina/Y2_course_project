@@ -53,7 +53,7 @@ class GUI(QtWidgets.QMainWindow):
 
     def init_window(self):
         # setGeometry(left, top, width, height)
-        self.setGeometry(100, 100, 1100, 900)
+        self.setGeometry(100, 100, 1150, 900)
         self.setWindowTitle("Tartuntatautisimulaatio")
         self.show()
 
