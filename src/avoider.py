@@ -24,8 +24,11 @@ class Avoider(Brain):
 
     def move_body(self):
         # If not determine_direction():
-        # liiku samaan suuntaan kuin aiemmin tai käänny, nosebot
-        pass
+        # liiku samaan suuntaan kuin aiemmin tai käänny
+        # Tai: pysy paikallaan?
+        next_direction = self.determine_direction()
+        if next_direction:
+            self.body.move(next_direction)
 
     def get_nearby_infected(self):
         """
