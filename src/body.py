@@ -29,7 +29,7 @@ class Body:
 
     def sneeze(self):
         # Aivastuksen todennäköisyys:
-        sneeze_prob = 2     # %
+        sneeze_prob = 5     # %
         if self.random.random() <= sneeze_prob/100:   # if-lause suoritetaan sneeze_prob todennäköisyydellä
             self.sneezed = True
 
