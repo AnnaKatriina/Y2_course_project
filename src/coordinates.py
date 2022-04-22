@@ -1,3 +1,5 @@
+import math
+
 from direction import Direction
 
 
@@ -111,6 +113,14 @@ class Coordinates:
         else:
             return False
 
+    def get_distance_to(self, coordinates):
+        """
+        Palauttaa etäisyyden (float) annettuihin koordinaatteihin.
+        """
+        body_xy = [self.get_x(), self.get_y()]
+        other_xy = [coordinates.get_x(), coordinates.get_y()]
+        distance = math.dist(body_xy, other_xy)
+        return distance
 
     @staticmethod
     def get_all_coords(world_height, world_width):
