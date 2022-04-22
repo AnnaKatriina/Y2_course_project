@@ -36,6 +36,9 @@ class Coordinates:
         distance: ruutujen määrä (int, > 0)
         Palauttaa listan joka sisältää kaikki koordinaatit, jotka ovat vähintään distance etäisyydellä näistä koordinaateista
         Listassa ei pitäisi olla negatiivisia koordinaatteja.
+
+        Huom. kuvaavampi nimi metodille olisi get_nearby, sillä se etsii koordinaatteja myös muualta kuin
+        viereisistä ruuduista.
         """
 
         adjacent_coords = []
@@ -89,6 +92,25 @@ class Coordinates:
 
         # Palautetaan lista, joka sisältää viereiset koordinaatit (ei alkuperäisiä koordinaatteja)
         return adjacent_coords
+
+    def is_neighboring(self, coordinates):
+        """
+        Tarkistaa, ovatko koordinaatit "naapureita" eli vierekkäisissä ruuduissa (eli voivatko niissä olevat
+        hahmot vuorovaikuttaa keskenään)
+        """
+        body_x = self.get_x()
+        body_y = self.get_y()
+        neighbor_x = coordinates.get_x()
+        neighbor_y = coordinates.get_y()
+        if body_x == neighbor_x and (body_y == neighbor_y-1 or body_y == neighbor_y+1):
+            return True
+        elif body_x == neighbor_x + 1 and (body_y == neighbor_y or body_y == neighbor_y-1 or body_y == neighbor_y+1):
+            return True
+        elif body_x == neighbor_x - 1 and (body_y == neighbor_y or body_y == neighbor_y - 1 or body_y == neighbor_y + 1):
+            return True
+        else:
+            return False
+
 
     @staticmethod
     def get_all_coords(world_height, world_width):
