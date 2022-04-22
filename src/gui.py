@@ -104,8 +104,13 @@ class GUI(QtWidgets.QMainWindow):
 
         self.careless = QtWidgets.QLineEdit()
         self.careless.setValidator(QtGui.QIntValidator())
-        self.careless.validator().setRange(0, 40)
+        self.careless.validator().setRange(0, 50)
         self.top_layout.addRow("Huoleton", self.careless)
+
+        self.nurse = QtWidgets.QLineEdit()
+        self.nurse.setValidator(QtGui.QIntValidator())
+        self.nurse.validator().setRange(0, 50)
+        self.top_layout.addRow("Hoitaja", self.nurse)
 
 
         self.in_button = QtWidgets.QPushButton("Alusta simulaatio")
@@ -144,7 +149,11 @@ class GUI(QtWidgets.QMainWindow):
         # Hahmot
         careless_number_text = self.careless.text()
         careless_number = int(careless_number_text)
-        self.world.add_several_people(careless_number)
+
+        nurse_number_text = self.nurse.text()
+        nurse_number = int(nurse_number_text)
+
+        self.world.add_several_people(careless_number, nurse_number)
         self.add_body_graphics_items()
 
         self.start_button.setEnabled(True)
