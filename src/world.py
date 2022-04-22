@@ -1,8 +1,10 @@
 import random
+
 from square import Square
 from coordinates import Coordinates
 from body import Body
 from careless import Careless
+from nurse import Nurse
 from direction import Direction
 
 
@@ -56,7 +58,7 @@ class World:
         else:
             return False
 
-    def add_several_people(self, careless_number):
+    def add_several_people(self, careless_number, nurse_number):
         """
         Alustaa simulaatioon useita hahmoja satunnaisiin sijainteihin.
         """
@@ -68,6 +70,13 @@ class World:
             coords_list.remove(coordinates)
             body = Body(i+42)
             brain = Careless(body, i+42)
+            body.set_brain(brain)
+            self.add_person(body, coordinates, Direction.SOUTH)
+        for j in range(nurse_number):
+            coordinates = random.choice(coords_list)
+            coords_list.remove(coordinates)
+            body = Body(j + 42)
+            brain = Nurse(body)
             body.set_brain(brain)
             self.add_person(body, coordinates, Direction.SOUTH)
 
