@@ -112,6 +112,7 @@ class GUI(QtWidgets.QMainWindow):
         self.nurse.validator().setRange(0, 50)
         self.top_layout.addRow("Hoitaja", self.nurse)
 
+        self.init_color_info()
 
         self.in_button = QtWidgets.QPushButton("Alusta simulaatio")
         self.in_button.clicked.connect(self.init_simulation)
@@ -129,6 +130,53 @@ class GUI(QtWidgets.QMainWindow):
         self.stop_button.clicked.connect(self.stop_timer)
         self.stop_button.setEnabled(False)
         self.buttons_layout.addWidget(self.stop_button)
+
+    def init_color_info(self):
+        """
+        Lisää valikkoon selitetekstit hahmojen värien merkityksestä.
+        """
+
+        # Lisätään buttons layoutin sisälle QGridLayout, johon lisätään kuvakkeet ja selitetekstit
+        self.color_info_layout = QtWidgets.QGridLayout()
+        self.buttons_layout.addLayout(self.color_info_layout)
+
+        info_text = QtWidgets.QLabel("Sairastunut")
+        info_icon = QtWidgets.QLabel()
+        info_pic = QtGui.QPixmap("./pictures/darkred.png")
+        info_icon.setPixmap(info_pic)
+
+        info_text2 = QtWidgets.QLabel("Tartuttava")
+        info_icon2 = QtWidgets.QLabel()
+        info_pic2 = QtGui.QPixmap("./pictures/green.png")
+        info_icon2.setPixmap(info_pic2)
+
+        info_text3 = QtWidgets.QLabel("Altis tai parantunut")
+        info_icon3 = QtWidgets.QLabel()
+        info_pic3 = QtGui.QPixmap("./pictures/blue.png")
+        info_icon3.setPixmap(info_pic3)
+
+        info_text4 = QtWidgets.QLabel("Rokotettu")
+        info_icon4 = QtWidgets.QLabel()
+        info_pic4 = QtGui.QPixmap("./pictures/yellow.png")
+        info_icon4.setPixmap(info_pic4)
+
+        # Siirrä rivit lähemmäs toisiaan:
+        self.color_info_layout.setRowStretch(4, 3)
+        self.color_info_layout.setColumnStretch(1, 3)
+
+        # Lisää värikuvakkeet ja selitetekstit riveille ja sarakkeisiin
+        # addWidget(row, column)
+        self.color_info_layout.addWidget(info_icon, 0, 0)
+        self.color_info_layout.addWidget(info_text, 0, 1)
+
+        self.color_info_layout.addWidget(info_icon2, 1, 0)
+        self.color_info_layout.addWidget(info_text2, 1, 1)
+
+        self.color_info_layout.addWidget(info_icon3, 2, 0)
+        self.color_info_layout.addWidget(info_text3, 2, 1)
+
+        self.color_info_layout.addWidget(info_icon4, 3, 0)
+        self.color_info_layout.addWidget(info_text4, 3, 1)
 
     def init_simulation(self):
         # Jos kenttiä ei ole täytetty, käytetään oletusarvoja (main.py)?
