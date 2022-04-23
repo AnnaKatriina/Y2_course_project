@@ -15,6 +15,9 @@ class BodyGraphicsItem(QtWidgets.QGraphicsEllipseItem):
         self.setBrush(brush)
         self.constructCircle()
 
+    def get_body(self):
+        return self.body
+
     def constructCircle(self):
         """
         Hahmot kuvataan ympyröinä.
