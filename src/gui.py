@@ -42,7 +42,7 @@ class GUI(QtWidgets.QMainWindow):
         # self.timer.start(10)  # Millisekuntia
 
     def start_timer(self):
-        self.timer.start(1000)
+        self.timer.start(1500)
         self.start_button.setEnabled(False)
         self.stop_button.setEnabled(True)
 
