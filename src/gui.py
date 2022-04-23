@@ -229,10 +229,32 @@ class GUI(QtWidgets.QMainWindow):
                 self.added_people.append(body)
                 self.added_graphics_items.append(graphic_item)
 
+    def remove_body_graphics_items(self):
+        # Haetaan tällä vuorolla poistetut hahmot:
+        removed_people = self.world.get_removed_people()
+        # Lista voi olla tyhjä
+        if removed_people:
+            graphitems_to_remove = []
+            for person in removed_people:
+                for item in self.get_graphics_items():
+                    if item.get_body() == person:
+                        # Tämä item on poistettava
+                        graphitems_to_remove.append(item)
+            # Poistetaan itemit
+            for item in graphitems_to_remove:
+                self.scene.removeItem(item)
+                self.added_graphics_items.remove(item)
+            # Lopuksi tyhjennetään removed people
+            self.world.reset_removed_people()
+
     def get_graphics_items(self):
         return self.added_graphics_items
 
     def update_all_people(self):
+        # if one_round
+        # else: pysäytä simulaatio ja näytä ilmoitus simulaation päättymisestä
         self.world.one_round()
+        # Poistetaan mahdollisten kuolleiden hahmojen graphics itemit:
+        self.remove_body_graphics_items()
         for item in self.get_graphics_items():
             item.updateAll()
