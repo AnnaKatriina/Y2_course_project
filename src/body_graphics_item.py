@@ -36,7 +36,7 @@ class BodyGraphicsItem(QtWidgets.QGraphicsEllipseItem):
 
     def updateColor(self):
         if self.body.is_vaxxed():
-            color = QtGui.QColor(255, 255, 153) # keltainen
+            color = QtGui.QColor(255, 255, 102) # keltainen
             brush = QtGui.QBrush(color)
             self.setBrush(brush)
         elif self.body.is_contagious():
