@@ -20,6 +20,8 @@ class World:
         self.turn = 0               # indeksi, joka määrää minkä hahmon on "vuoro" liikkua
         self.disease = disease    # simulaation sairaus, Disease-olio
 
+        self.removed_people = []
+
     def get_width(self):
         return self.width
 
@@ -37,6 +39,12 @@ class World:
             return self.squares[x][y]
         except IndexError:
             return None
+
+    def get_removed_people(self):
+        return self.removed_people
+
+    def reset_removed_people(self):
+        self.removed_people = []
 
     def contains_coordinates(self, coordinates):
         """
@@ -72,6 +80,7 @@ class World:
             brain = Careless(body, i+42)
             body.set_brain(brain)
             self.add_person(body, coordinates, Direction.SOUTH)
+            body.infect() # toimii vasta kun body on lisätty worldiin
         for j in range(nurse_number):
             coordinates = random.choice(coords_list)
             coords_list.remove(coordinates)
@@ -83,7 +92,13 @@ class World:
     def remove_person(self, body):
         """
         Henkilö poistetaan simulaatiosta, jos tämä on saanut taudin ja menehtynyt.
+
+        Hahmo lisätään listaan removed_people yhden kierroksen ajaksi, jonka jälkeen lista tyhjennetään
+        gui:n remove_graphics_items-metodin kautta.
+
+        removed_people sisältää siis tällä kierroksella poistetut hahmot.
         """
+        self.removed_people.append(body)
         self.people.remove(body)
 
     def one_round(self):
