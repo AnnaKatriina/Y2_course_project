@@ -69,7 +69,7 @@ class GUI(QtWidgets.QMainWindow):
         """
         Simulaation sairauden alustamiseen liittyvät kentät ja painikkeet:
         """
-
+        # Tätä voisi jakaa useampiin metodeihin?
         title1 = QtWidgets.QLabel("Tartuntataudin ominaisuudet")
         self.top_layout.addRow(title1)
 
@@ -113,6 +113,10 @@ class GUI(QtWidgets.QMainWindow):
         self.top_layout.addRow("Hoitaja", self.nurse)
 
         self.init_color_info()
+
+        self.test_messagebox = QtWidgets.QPushButton("Näytä viesti")
+        self.test_messagebox.clicked.connect(self.show_end_dialog)
+        self.buttons_layout.addWidget(self.test_messagebox)
 
         self.in_button = QtWidgets.QPushButton("Alusta simulaatio")
         self.in_button.clicked.connect(self.init_simulation)
@@ -232,7 +236,7 @@ class GUI(QtWidgets.QMainWindow):
     def remove_body_graphics_items(self):
         # Haetaan tällä vuorolla poistetut hahmot:
         removed_people = self.world.get_removed_people()
-        # Lista voi olla tyhjä
+        # Lista voi olla tyhjä:
         if removed_people:
             graphitems_to_remove = []
             for person in removed_people:
@@ -253,8 +257,58 @@ class GUI(QtWidgets.QMainWindow):
     def update_all_people(self):
         # if one_round
         # else: pysäytä simulaatio ja näytä ilmoitus simulaation päättymisestä
+        # Vaihtoehto: aloita uusi simulaatio?
         self.world.one_round()
         # Poistetaan mahdollisten kuolleiden hahmojen graphics itemit:
         self.remove_body_graphics_items()
         for item in self.get_graphics_items():
             item.updateAll()
+
+    def show_end_dialog(self):
+
+        """
+        Näyttää käyttäjälle ilmoituslaatikon, kun simulaatio on päättynyt.
+
+        Simulaatio päättyy, jos jäljellä ei ole yhtään tartuttavaa hahmoa tai simulaatiossa ei ole jäljellä hahmoja,
+        jotka voisivat saada taudin.
+        """
+        self.stop_timer()
+
+        for item in self.get_graphics_items():
+            item.setOpacity(0.5)
+
+        msg = QtWidgets.QMessageBox()
+        msg.setIcon(QtWidgets.QMessageBox.Information)
+
+        msg.setText("Simulaatio on päättynyt.")
+        msg.setInformativeText("Jäljellä ei ole yhtään tartuttavaa henkilöä tai kaikki simulaation henkilöt "
+                               "ovat saaneet taudin tai rokotuksen.")
+        msg.setWindowTitle("Tartuntatautisimulaatio")
+        new_round = msg.addButton("Aloita uusi", QtWidgets.QMessageBox.AcceptRole)
+        close = msg.addButton("Poistu", QtWidgets.QMessageBox.RejectRole)
+        #msg.setDefaultButton()
+        #msg.buttonClicked(self.msgbutton_clicked)
+
+        msg.exec_()
+        if msg.clickedButton() == new_round:
+            self.start_again()
+        #if msg.clickedButton() == new_round:
+            #sulje ikkuna
+
+    def start_again(self):
+        for item in self.get_graphics_items():
+            self.scene.removeItem(item)
+        # Tyhjennä listat
+        self.added_people = []
+        self.added_graphics_items = []
+        # Poista hahmot myös maailmasta
+        self.world.people = []
+
+        # maailman tyyppi on None, kun simulaation yrittää alustaa uudestaan-> korjaa!
+        #"body.py", line 21, in infect
+        #infect_prob = self.world.disease.get_infect_prob()
+        #AttributeError: 'NoneType' object has no attribute 'disease'
+
+        self.in_button.setEnabled(True)
+        self.start_button.setEnabled(False)
+        self.stop_button.setEnabled(False)
