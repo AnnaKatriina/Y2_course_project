@@ -32,7 +32,7 @@ class GUI(QtWidgets.QMainWindow):
         self.scene = None
         self.view = None
         self.init_window()
-        self.init_buttons()
+        self.init_menu()
 
         self.add_world_grid_items()
         #self.add_body_graphics_items()
@@ -65,7 +65,7 @@ class GUI(QtWidgets.QMainWindow):
         self.view.show()
         self.horizontal.addWidget(self.view)
 
-    def init_buttons(self):
+    def init_menu(self):
         """
         Simulaation sairauden alustamiseen liittyvät kentät ja painikkeet:
         """
