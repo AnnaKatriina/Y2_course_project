@@ -121,6 +121,9 @@ class World:
         random.seed(seed)
         i = 0
         people_list = self.get_people()
+        # Estetään ohjelman joutuminen ikuiseen looppiin:
+        if len(people_list) < number_infected:
+            number_infected = len(people_list)
         while i < number_infected:
             person = random.choice(people_list)
             while person.is_infected():
