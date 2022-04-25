@@ -154,7 +154,7 @@ class GUI(QtWidgets.QMainWindow):
         info_pic2 = QtGui.QPixmap("./pictures/green.png")
         info_icon2.setPixmap(info_pic2)
 
-        info_text3 = QtWidgets.QLabel("Altis tai parantunut")
+        info_text3 = QtWidgets.QLabel("Altis")
         info_icon3 = QtWidgets.QLabel()
         info_pic3 = QtGui.QPixmap("./pictures/blue.png")
         info_icon3.setPixmap(info_pic3)
@@ -164,8 +164,13 @@ class GUI(QtWidgets.QMainWindow):
         info_pic4 = QtGui.QPixmap("./pictures/yellow.png")
         info_icon4.setPixmap(info_pic4)
 
+        info_text5 = QtWidgets.QLabel("Parantunut")
+        info_icon5 = QtWidgets.QLabel()
+        info_pic5 = QtGui.QPixmap("./pictures/lightblue.png")
+        info_icon5.setPixmap(info_pic5)
+
         # Siirrä rivit lähemmäs toisiaan:
-        self.color_info_layout.setRowStretch(4, 3)
+        self.color_info_layout.setRowStretch(5, 3)
         self.color_info_layout.setColumnStretch(1, 3)
 
         # Lisää värikuvakkeet ja selitetekstit riveille ja sarakkeisiin
@@ -181,6 +186,9 @@ class GUI(QtWidgets.QMainWindow):
 
         self.color_info_layout.addWidget(info_icon4, 3, 0)
         self.color_info_layout.addWidget(info_text4, 3, 1)
+
+        self.color_info_layout.addWidget(info_icon5, 4, 0)
+        self.color_info_layout.addWidget(info_text5, 4, 1)
 
     def init_simulation(self):
         # Jos kenttiä ei ole täytetty, käytetään oletusarvoja (main.py)?
