@@ -99,7 +99,7 @@ class GUI(QtWidgets.QMainWindow):
         Simulaation hahmojen alustamiseen liittyvät valikot: 
         """
 
-        title2 = QtWidgets.QLabel("\nSimulaation hahmot")
+        title2 = QtWidgets.QLabel("\nSimulaation hahmotyypit")
         self.top_layout.addRow(title2)
 
         self.careless = QtWidgets.QLineEdit()
@@ -116,6 +116,17 @@ class GUI(QtWidgets.QMainWindow):
         self.avoider.setValidator(QtGui.QIntValidator())
         self.avoider.validator().setRange(0, 50)
         self.top_layout.addRow("Välttelijä", self.avoider)
+
+        title3 = QtWidgets.QLabel("\n")
+        self.top_layout.addRow(title3)
+
+        self.number_infected = QtWidgets.QLineEdit()
+        self.number_infected.setValidator(QtGui.QIntValidator())
+        self.number_infected.validator().setRange(0, 400)
+        self.top_layout.addRow("Sairastuneiden määrä", self.number_infected)
+
+        title4 = QtWidgets.QLabel("\n")
+        self.top_layout.addRow(title4)
 
         self.init_color_info()
 
@@ -221,7 +232,12 @@ class GUI(QtWidgets.QMainWindow):
         avoider_number_text = self.avoider.text()
         avoider_number = int(avoider_number_text)
 
+        infected_number_text = self.number_infected.text()
+        infected_number = int(infected_number_text)
+
         self.world.add_several_people(careless_number, nurse_number, avoider_number)
+        self.world.infect_several_people(infected_number)
+
         self.add_body_graphics_items()
 
         self.start_button.setEnabled(True)
