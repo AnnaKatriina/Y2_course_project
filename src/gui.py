@@ -114,10 +114,6 @@ class GUI(QtWidgets.QMainWindow):
 
         self.init_color_info()
 
-        self.test_messagebox = QtWidgets.QPushButton("Näytä viesti")
-        self.test_messagebox.clicked.connect(self.show_end_dialog)
-        self.buttons_layout.addWidget(self.test_messagebox)
-
         self.in_button = QtWidgets.QPushButton("Alusta simulaatio")
         self.in_button.clicked.connect(self.init_simulation)
         self.buttons_layout.addWidget(self.in_button)
@@ -134,6 +130,10 @@ class GUI(QtWidgets.QMainWindow):
         self.stop_button.clicked.connect(self.stop_timer)
         self.stop_button.setEnabled(False)
         self.buttons_layout.addWidget(self.stop_button)
+
+        self.test_messagebox = QtWidgets.QPushButton("Aloita alusta")
+        self.test_messagebox.clicked.connect(self.start_again)
+        self.buttons_layout.addWidget(self.test_messagebox)
 
     def init_color_info(self):
         """
