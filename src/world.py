@@ -40,6 +40,18 @@ class World:
         except IndexError:
             return None
 
+    def reset_squares(self):
+        """
+        Tyhjentää kaikki maailman ruudut. Käytettävä vain, kun simulaatio aloitetaan uudestaan.
+        """
+        self.squares = [[Square() for j in range(self.height)] for i in range(self.width)]
+
+    def reset_people(self):
+        """
+        Poistaa kaikki maailman hahmot. Käytettävä vain, kun simulaatio aloitetaan uudestaan.
+        """
+        self.people = []
+
     def get_removed_people(self):
         return self.removed_people
 
@@ -80,7 +92,7 @@ class World:
             brain = Careless(body, i+42)
             body.set_brain(brain)
             self.add_person(body, coordinates, Direction.SOUTH)
-            body.infect() # toimii vasta kun body on lisätty worldiin
+            body.infect() # toimii vasta kun body on lisätty worldiin!!
         for j in range(nurse_number):
             coordinates = random.choice(coords_list)
             coords_list.remove(coordinates)
