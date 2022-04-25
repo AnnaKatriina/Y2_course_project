@@ -28,7 +28,7 @@ class Avoider(Brain):
         # Tai: pysy paikallaan?
         next_direction = self.determine_direction()
         if next_direction:
-            self.body.move(next_direction)
+            self.body.move(1, next_direction)
 
     def get_nearby_infected(self):
         """
@@ -54,7 +54,6 @@ class Avoider(Brain):
         infected_list = self.get_nearby_infected()
         if not infected_list:
             return None
-        # Jos lista on tyhjä, hahmo yrittää liikkua samaan suuntaan kuin mihin se oli aiemmin menossa
         for direction in Direction.get_direction_list():
             # laske summa etäisyyksistä kaikkiin 3x3 neliön sisällä oleviin hahmoihin
             new_location = current_location.get_coords_in_direction(1, direction)
