@@ -112,6 +112,11 @@ class GUI(QtWidgets.QMainWindow):
         self.nurse.validator().setRange(0, 50)
         self.top_layout.addRow("Hoitaja", self.nurse)
 
+        self.avoider = QtWidgets.QLineEdit()
+        self.avoider.setValidator(QtGui.QIntValidator())
+        self.avoider.validator().setRange(0, 50)
+        self.top_layout.addRow("Välttelijä", self.avoider)
+
         self.init_color_info()
 
         self.in_button = QtWidgets.QPushButton("Alusta simulaatio")
@@ -213,7 +218,10 @@ class GUI(QtWidgets.QMainWindow):
         nurse_number_text = self.nurse.text()
         nurse_number = int(nurse_number_text)
 
-        self.world.add_several_people(careless_number, nurse_number)
+        avoider_number_text = self.avoider.text()
+        avoider_number = int(avoider_number_text)
+
+        self.world.add_several_people(careless_number, nurse_number, avoider_number)
         self.add_body_graphics_items()
 
         self.start_button.setEnabled(True)
