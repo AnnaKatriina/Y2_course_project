@@ -257,15 +257,20 @@ class GUI(QtWidgets.QMainWindow):
     def update_all_people(self):
         # if one_round
         # else: pysäytä simulaatio ja näytä ilmoitus simulaation päättymisestä
-        # Vaihtoehto: aloita uusi simulaatio?
-        self.world.one_round()
-        # Poistetaan mahdollisten kuolleiden hahmojen graphics itemit:
-        self.remove_body_graphics_items()
-        for item in self.get_graphics_items():
-            item.updateAll()
+        # Vaihtoehto: aloita uusi simulaatio
+        if self.world.one_round():
+            # Poistetaan mahdollisten kuolleiden hahmojen graphics itemit:
+            self.remove_body_graphics_items()
+            for item in self.get_graphics_items():
+                item.updateAll()
+        else:
+            # Päivitetään hahmojen värit ja paikat havainnollisuuden vuoksi
+            self.remove_body_graphics_items()
+            for item in self.get_graphics_items():
+                item.updateAll()
+            self.show_end_dialog()
 
     def show_end_dialog(self):
-
         """
         Näyttää käyttäjälle ilmoituslaatikon, kun simulaatio on päättynyt.
 
