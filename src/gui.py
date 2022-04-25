@@ -296,18 +296,17 @@ class GUI(QtWidgets.QMainWindow):
             #sulje ikkuna
 
     def start_again(self):
+        # Poistetaan body graphichs itemit scenestä
         for item in self.get_graphics_items():
             self.scene.removeItem(item)
         # Tyhjennä listat
         self.added_people = []
         self.added_graphics_items = []
         # Poista hahmot myös maailmasta
-        self.world.people = []
-
-        # maailman tyyppi on None, kun simulaation yrittää alustaa uudestaan-> korjaa!
-        #"body.py", line 21, in infect
-        #infect_prob = self.world.disease.get_infect_prob()
-        #AttributeError: 'NoneType' object has no attribute 'disease'
+        self.world.reset_people()
+        self.world.reset_removed_people()
+        # Alustetaan ruudut uudestaan tyhjiksi
+        self.world.reset_squares()
 
         self.in_button.setEnabled(True)
         self.start_button.setEnabled(False)
