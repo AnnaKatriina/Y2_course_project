@@ -29,6 +29,9 @@ class World:
     def get_height(self):
         return self.height
 
+    def get_people(self):
+        return self.people
+
     def get_square(self, location):
         """
         location: Coordinates
@@ -93,7 +96,7 @@ class World:
             brain = Careless(body, i+42)
             body.set_brain(brain)
             self.add_person(body, coordinates, Direction.SOUTH)
-            body.infect()   # toimii vasta kun body on lisätty worldiin!!
+            # body.infect()   toimii vasta kun body on lisätty worldiin!!
         for j in range(nurse_number):
             coordinates = random.choice(coords_list)
             coords_list.remove(coordinates)
@@ -108,6 +111,22 @@ class World:
             brain = Avoider(body)
             body.set_brain(brain)
             self.add_person(body, coordinates, Direction.SOUTH)
+
+    def infect_several_people(self, number_infected):
+        """
+        Käytetään simulaation alustuksessa. Käyttäjä antaa määrän, ja metodi valitsee satunnaisesti maailmasta
+        hahmot, jotka sairastuvat.
+        """
+        seed = 33
+        random.seed(seed)
+        i = 0
+        people_list = self.get_people()
+        while i < number_infected:
+            person = random.choice(people_list)
+            while person.is_infected():
+                person = random.choice(people_list)
+            person.infected = True
+            i += 1
 
     def remove_person(self, body):
         """
