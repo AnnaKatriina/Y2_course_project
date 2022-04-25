@@ -116,6 +116,14 @@ class World:
     def one_round(self):
         """
         Metodi käy kaikki maailman hahmot läpi kerran ja ajaa niiden step-metodin.
+
+        Metodi tarkistaa, jatkuuko simulaatio vai loppuuko se.
+        Ehdot:  Simulaatio loppuu, kun joko kaikki simulaation henkilöt ovat saaneet taudin,
+        kaikki simulaation henkilöt ovat saaneet rokotteen tai
+        simulaatiossa ei ole jäljellä enää yhtään tartuttavaa henkilöä.
+
+        Palautusarvot: simulaatio jatkuu -> True
+        Simulaatio loppuu -> False
         """
         n_people = len(self.people)
         i = 0
@@ -125,5 +133,23 @@ class World:
                 n_people -= 1
             else:
                 i += 1
+
         # Palautusarvo, joka kertoo jatkuuko simulaatio (tartuttavia jäljellä) vai ei
-        # (kaikki saaneet taudin/ei tartuttavia jäljellä)?
+        # (kaikki saaneet taudin/ei tartuttavia jäljellä)
+        # Onko simulaatiossa jäljellä sairastuneita henkilöitä?
+        infected_found = False
+        for person in self.people:
+            if person.is_infected():
+                infected_found = True
+                break
+        # Jos on, tarkistaa ovatko kaikki hahmot joko infected, healed tai vaccinated, jolloin simulaatio ei jatku,
+        # vaikka sairastuneita on simulaatiossa
+        if infected_found:
+            for person in self.people:
+                if not person.is_infected() or not person.is_healed() or not person.is_vaccinated():
+                    # Löytyi hahmo, joka voi vielä saada taudin -> simulaatio jatkuu
+                    return True
+            return False
+        else:
+            # sairastuneita ei löytynyt -> simulaatio päättyy
+            return False
