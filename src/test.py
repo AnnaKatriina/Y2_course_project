@@ -50,7 +50,9 @@ class Test(unittest.TestCase):
         Maailman koko on 15x15 ruutua, joten oikean alakulman koordinaatit ovat (14, 14)
         """
         location = Coordinates(14, 15)
+        location2 = Coordinates(16,12)
         self.assertFalse(self.test_world.get_square(location))
+        self.assertFalse(self.test_world.get_square(location2))
 
     def test_contains(self):
         """
@@ -63,6 +65,37 @@ class Test(unittest.TestCase):
         next_location = Coordinates(15, 13)
         self.assertFalse(self.test_world.contains_coordinates(location))
         self.assertFalse(self.test_world.contains_coordinates(next_location))
+
+    def test_one_round(self):
+        """
+        Tilanne, jossa maailmassa on vain infected/healed/vaccinated hahmoja, jolloin simulaation ei pitäisi jatkua
+        ja one_roundin pitäisi palauttaa False.
+        """
+        self.test_world.reset_people()
+        self.test_world.reset_squares()
+
+        location1 = Coordinates(0, 0)
+        body1 = Body(42)
+        brain1 = Careless(body1, 44)
+        body1.set_brain(brain1)
+        self.test_world.add_person(body1, location1, Direction.SOUTH)
+        body1.infected = True
+
+        location2 = Coordinates(5, 5)
+        body2 = Body(45)
+        brain2 = Careless(body1, 44)
+        body2.set_brain(brain2)
+        self.test_world.add_person(body2, location2, Direction.SOUTH)
+        body2.healed = True
+
+        location3 = Coordinates(6, 6)
+        body3 = Body(49)
+        brain3 = Careless(body1, 56)
+        body3.set_brain(brain3)
+        self.test_world.add_person(body3, location3, Direction.SOUTH)
+        body3.vaxxed = True
+
+        self.assertFalse(self.test_world.one_round())
 
 
 if __name__ == "__main__":
