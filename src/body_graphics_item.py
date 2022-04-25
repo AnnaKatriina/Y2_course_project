@@ -50,6 +50,10 @@ class BodyGraphicsItem(QtWidgets.QGraphicsEllipseItem):
             color = QtGui.QColor(153, 0, 76)    # tummanpunainen
             brush = QtGui.QBrush(color)
             self.setBrush(brush)
+        elif self.body.is_healed():
+            color = QtGui.QColor(153, 204, 255)  # vaaleansininen
+            brush = QtGui.QBrush(color)
+            self.setBrush(brush)
         else:
             color = QtGui.QColor(0, 76, 153)    # sininen
             brush = QtGui.QBrush(color)
