@@ -146,7 +146,7 @@ class World:
         # vaikka sairastuneita on simulaatiossa
         if infected_found:
             for person in self.people:
-                if not person.is_infected() or not person.is_healed() or not person.is_vaccinated():
+                if not person.is_infected() and not person.is_healed() and not person.is_vaxxed():
                     # Löytyi hahmo, joka voi vielä saada taudin -> simulaatio jatkuu
                     return True
             return False
