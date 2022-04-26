@@ -360,8 +360,10 @@ class GUI(QtWidgets.QMainWindow):
         msg.exec_()
         if msg.clickedButton() == new_round:
             self.start_again()
-        #if msg.clickedButton() == close:
-            #sulje ikkuna
+        if msg.clickedButton() == close:
+            # Jotta simulaatiota ei voisi "ajaa" muutoin kuin valitsemalla "Aloita alusta"
+            self.start_button.setEnabled(False)
+            self.stop_button.setEnabled(False)
 
     def start_again(self):
         # Poistetaan body graphichs itemit scenestä
