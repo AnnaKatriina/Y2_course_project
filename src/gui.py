@@ -1,6 +1,8 @@
 from PyQt5 import QtWidgets, QtCore, QtGui
 from body_graphics_item import BodyGraphicsItem
-
+from rectangle_graphics_item import RectangleGraphicsItem
+from careless import Careless
+from avoider import Avoider
 
 class GUI(QtWidgets.QMainWindow):
 
@@ -276,10 +278,17 @@ class GUI(QtWidgets.QMainWindow):
                 self.scene.addItem(square)
 
     def add_body_graphics_items(self):
-
+        """
+        Lisää kullekkin hahmolle oikean muotoisen graphics itemin.
+        """
         for body in self.world.people:
             if body not in self.added_people:
-                graphic_item = BodyGraphicsItem(body, square_size=self.square_size)
+                if isinstance(body.brain, Careless):
+                    graphic_item = BodyGraphicsItem(body, square_size=self.square_size)
+                elif isinstance(body.brain, Avoider):
+                    graphic_item = RectangleGraphicsItem(body, square_size=self.square_size)
+                else:
+                    graphic_item = BodyGraphicsItem(body, square_size=self.square_size)
                 self.scene.addItem(graphic_item)
                 self.added_people.append(body)
                 self.added_graphics_items.append(graphic_item)
