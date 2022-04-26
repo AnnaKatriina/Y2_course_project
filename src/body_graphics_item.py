@@ -13,12 +13,12 @@ class BodyGraphicsItem(QtWidgets.QGraphicsEllipseItem):
 
         brush = QtGui.QBrush(1)     # 1 tasaiselle täytölle
         self.setBrush(brush)
-        self.constructCircle()
+        self.constructShape()
 
     def get_body(self):
         return self.body
 
-    def constructCircle(self):
+    def constructShape(self):
         """
         Hahmot kuvataan ympyröinä.
         """
