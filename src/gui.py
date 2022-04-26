@@ -1,8 +1,11 @@
 from PyQt5 import QtWidgets, QtCore, QtGui
 from body_graphics_item import BodyGraphicsItem
 from rectangle_graphics_item import RectangleGraphicsItem
+from triangle_graphics_item import TriangleGraphicsItem
 from careless import Careless
 from avoider import Avoider
+from nurse import Nurse
+
 
 class GUI(QtWidgets.QMainWindow):
 
@@ -287,6 +290,8 @@ class GUI(QtWidgets.QMainWindow):
                     graphic_item = BodyGraphicsItem(body, square_size=self.square_size)
                 elif isinstance(body.brain, Avoider):
                     graphic_item = RectangleGraphicsItem(body, square_size=self.square_size)
+                elif isinstance(body.brain, Nurse):
+                    graphic_item = TriangleGraphicsItem(body, square_size=self.square_size)
                 else:
                     graphic_item = BodyGraphicsItem(body, square_size=self.square_size)
                 self.scene.addItem(graphic_item)
