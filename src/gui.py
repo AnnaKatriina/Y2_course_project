@@ -110,17 +110,17 @@ class GUI(QtWidgets.QMainWindow):
         self.careless = QtWidgets.QLineEdit()
         self.careless.setValidator(QtGui.QIntValidator())
         self.careless.validator().setRange(0, 400)
-        self.top_layout.addRow("Huoleton", self.careless)
+        self.top_layout.addRow("Huoleton [ympyrä]", self.careless)
 
         self.nurse = QtWidgets.QLineEdit()
         self.nurse.setValidator(QtGui.QIntValidator())
         self.nurse.validator().setRange(0, 400)
-        self.top_layout.addRow("Hoitaja", self.nurse)
+        self.top_layout.addRow("Hoitaja [kolmio]", self.nurse)
 
         self.avoider = QtWidgets.QLineEdit()
         self.avoider.setValidator(QtGui.QIntValidator())
         self.avoider.validator().setRange(0, 400)
-        self.top_layout.addRow("Välttelijä", self.avoider)
+        self.top_layout.addRow("Välttelijä [neliö]", self.avoider)
 
         title3 = QtWidgets.QLabel("\n")
         self.top_layout.addRow(title3)
