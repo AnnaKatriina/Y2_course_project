@@ -16,7 +16,7 @@ class Avoider(Brain):
     x-suunnassa toiseen suuntaan. Jos tällä tavalla hahmo siirtyisi lähemmäs tai yhtä lähelle tartuttavaa hahmoa,
     se jää paikalleen.
 
-    Välttelijä näkee neljän ruudun päähän.
+    Välttelijä näkee kolmen ruudun päähän.
 
     """
     def __init__(self, body):
@@ -24,8 +24,7 @@ class Avoider(Brain):
 
     def move_body(self):
         # If not determine_direction():
-        # liiku samaan suuntaan kuin aiemmin tai käänny
-        # Tai: pysy paikallaan?
+        # Pysy paikallaan
         next_direction = self.determine_direction()
         if next_direction:
             self.body.move(1, next_direction)
@@ -36,7 +35,8 @@ class Avoider(Brain):
 
         Huom. lista voi olla myös tyhjä, jos neliön sisällä ei ole sairastuneita hahmoja.
         """
-        coordinates_list = self.body.get_location().get_adjacent(3)
+        distance = 3
+        coordinates_list = self.body.get_location().get_adjacent(distance)
         infected_list = []
         for location in coordinates_list:
             if self.body.world.contains_coordinates(location):
