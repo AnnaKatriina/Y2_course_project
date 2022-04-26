@@ -354,7 +354,7 @@ class GUI(QtWidgets.QMainWindow):
                                "ovat saaneet taudin tai rokotuksen.")
         msg.setWindowTitle("Tartuntatautisimulaatio")
         new_round = msg.addButton("Aloita uusi", QtWidgets.QMessageBox.AcceptRole)
-        #close = msg.addButton("Poistu", QtWidgets.QMessageBox.RejectRole)
+        close = msg.addButton("Sulje", QtWidgets.QMessageBox.RejectRole)
         #msg.setDefaultButton()
 
         msg.exec_()
