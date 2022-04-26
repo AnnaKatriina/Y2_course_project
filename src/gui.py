@@ -248,13 +248,19 @@ class GUI(QtWidgets.QMainWindow):
         else:
             infected_number = 0
 
-        self.world.add_several_people(careless_number, nurse_number, avoider_number)
-        self.world.infect_several_people(infected_number)
+        # Tarkistetaan, ettei hahmoja ole liikaa:
+        world_size = self.world.get_width()*self.world.get_height()
+        if careless_number + nurse_number + avoider_number > world_size:
+            # Virheilmoitus:
+            self.show_too_many_people()
+        else:
+            self.world.add_several_people(careless_number, nurse_number, avoider_number)
+            self.world.infect_several_people(infected_number)
 
-        self.add_body_graphics_items()
+            self.add_body_graphics_items()
 
-        self.start_button.setEnabled(True)
-        self.in_button.setEnabled(False)
+            self.start_button.setEnabled(True)
+            self.in_button.setEnabled(False)
 
     def add_world_grid_items(self):
 
@@ -314,6 +320,19 @@ class GUI(QtWidgets.QMainWindow):
             for item in self.get_graphics_items():
                 item.updateAll()
             self.show_end_dialog()
+
+    def show_too_many_people(self):
+        """
+        Teksti, joka näytetään, jos käyttäjä yrittää lisätä simulaatioon enemmän hahmoja kuin maailmassa
+        on ruutuja.
+        """
+        world_size = self.world.get_height()*self.world.get_width()
+        self.err_too_many = QtWidgets.QLabel(f"Syötä yhteensä enintään {world_size} hahmoa")
+        self.err_too_many.setStyleSheet('color: red')
+        # Asettamalla indeksiksi 1 teksti lisätään alusta-napin yläpuolelle
+        self.buttons_layout.insertWidget(1, self.err_too_many)
+        # Viesti näkyy ruudulla lyhyen aikaa:
+        QtCore.QTimer.singleShot(4000, self.err_too_many.deleteLater)
 
     def show_end_dialog(self):
         """
