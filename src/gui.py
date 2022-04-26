@@ -223,17 +223,30 @@ class GUI(QtWidgets.QMainWindow):
             self.world.disease.case_fatality_rate = float(fatality)
 
         # Hahmot
+        # Jos käyttäjä jättää kentän tyhjäksi, ohjelma tulkitsee syötteen nollana.
         careless_number_text = self.careless.text()
-        careless_number = int(careless_number_text)
+        if careless_number_text:
+            careless_number = int(careless_number_text)
+        else:
+            careless_number = 0
 
         nurse_number_text = self.nurse.text()
-        nurse_number = int(nurse_number_text)
+        if nurse_number_text:
+            nurse_number = int(nurse_number_text)
+        else:
+            nurse_number = 0
 
         avoider_number_text = self.avoider.text()
-        avoider_number = int(avoider_number_text)
+        if avoider_number_text:
+            avoider_number = int(avoider_number_text)
+        else:
+            avoider_number = 0
 
         infected_number_text = self.number_infected.text()
-        infected_number = int(infected_number_text)
+        if infected_number_text:
+            infected_number = int(infected_number_text)
+        else:
+            infected_number = 0
 
         self.world.add_several_people(careless_number, nurse_number, avoider_number)
         self.world.infect_several_people(infected_number)
