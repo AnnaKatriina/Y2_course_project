@@ -13,5 +13,5 @@ class RectangleGraphicsItem(QtWidgets.QGraphicsRectItem, BodyGraphicsItem):
         super().__init__(body, square_size)
 
     def constructShape(self):
-        self.setRect(0, 0, self.square_size-1, self.square_size-1)
+        self.setRect(0, 0, self.square_size, self.square_size)
 
