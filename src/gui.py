@@ -354,14 +354,13 @@ class GUI(QtWidgets.QMainWindow):
                                "ovat saaneet taudin tai rokotuksen.")
         msg.setWindowTitle("Tartuntatautisimulaatio")
         new_round = msg.addButton("Aloita uusi", QtWidgets.QMessageBox.AcceptRole)
-        close = msg.addButton("Poistu", QtWidgets.QMessageBox.RejectRole)
+        #close = msg.addButton("Poistu", QtWidgets.QMessageBox.RejectRole)
         #msg.setDefaultButton()
-        #msg.buttonClicked(self.msgbutton_clicked)
 
         msg.exec_()
         if msg.clickedButton() == new_round:
             self.start_again()
-        #if msg.clickedButton() == new_round:
+        #if msg.clickedButton() == close:
             #sulje ikkuna
 
     def start_again(self):
