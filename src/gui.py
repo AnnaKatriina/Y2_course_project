@@ -75,6 +75,14 @@ class GUI(QtWidgets.QMainWindow):
         Simulaation sairauden alustamiseen liittyvät kentät ja painikkeet:
         """
         # Tätä voisi jakaa useampiin metodeihin?
+
+        self.info_button = QtWidgets.QPushButton("Ohjeet")
+        # Lisätään ohjeet-painikkeeseen kysymysmerkin kuva
+        info_icon = QtGui.QIcon(QtWidgets.QApplication.style().standardIcon
+                                (QtWidgets.QStyle.SP_TitleBarContextHelpButton))
+        self.info_button.setIcon(info_icon)
+        self.vertical.insertWidget(0, self.info_button)
+
         title1 = QtWidgets.QLabel("Tartuntataudin ominaisuudet")
         self.top_layout.addRow(title1)
 
