@@ -1,0 +1,11 @@
+Tervetuloa Tartuntatautisimulaatioon!
+
+Ajaaksesi simulaation, syötä ensin haluamasi tartuntataudin ominaisuudet. Voit myös halutessasi jättää kentät tyhjäksi ja ajaa simulaation oletusarvoilla, jotka ovat:
+
+Itämisaika: 24 kierrosta
+Tartuttavuusaika: 42 kierrosta
+Tartunnan todennäköisyys: 80 %
+Kuolleisuus: 3 %
+
+Sen jälkeen syötä kenttiin haluamasi määrät kutakin hahmotyyppiä. Hahmotyypeistä Huoleton liikkuu tilassa satunnaisesti, Hoitaja etsii terveitä hahmoja ja rokottaa niitä ja Välttelijä välttelee sairastuneita hahmoja. 
+Lopuksi syötä sairastuneiden määrä, ja valitse Alusta simulaatio. Voit aloittaa tai pysäyttää simulaation Start- ja Stop- nappeja painamalla. 
