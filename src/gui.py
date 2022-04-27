@@ -222,10 +222,20 @@ class GUI(QtWidgets.QMainWindow):
             self.world.disease.contag_period = int(con_period)
         infect = self.infect.text()
         if infect:
-            self.world.disease.infect_prob = float(infect)  # ei toimi jos syöte on esim 0,2-> muuta pilkku pisteeksi?
+            # Validatorin sallima desimaalierotin riippuu käyttöjärjestelmän kielestä.
+            # Muutetaan pilkku pisteeksi, jotta python osaa muuttaa tekstin floatiksi.
+            if "," in infect:
+                dot_string = infect.replace(",", ".")
+                self.world.disease.infect_prob = float(dot_string)
+            else:
+                self.world.disease.infect_prob = float(infect)
         fatality = self.fatality.text()
         if fatality:
-            self.world.disease.case_fatality_rate = float(fatality)
+            if "," in fatality:
+                dot_string = fatality.replace(",", ".")
+                self.world.disease.case_fatality_rate = float(dot_string)
+            else:
+                self.world.disease.case_fatality_rate = float(fatality)
 
         # Hahmot
         # Jos käyttäjä jättää kentän tyhjäksi, ohjelma tulkitsee syötteen nollana.
