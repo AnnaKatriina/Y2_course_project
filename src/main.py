@@ -12,7 +12,7 @@ from coordinates import Coordinates
 
 
 def main():
-    disease = Disease(incubation_period=1, contag_period=3, infect_prob=100, case_fatality_rate=50)
+    disease = Disease(incubation_period=4*6, contag_period=7*6, infect_prob=80, case_fatality_rate=3)
     world = World(disease, 20, 20)
 
     #first_location = Coordinates(0, 0)
