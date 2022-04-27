@@ -81,6 +81,7 @@ class GUI(QtWidgets.QMainWindow):
         info_icon = QtGui.QIcon(QtWidgets.QApplication.style().standardIcon
                                 (QtWidgets.QStyle.SP_TitleBarContextHelpButton))
         self.info_button.setIcon(info_icon)
+        self.info_button.clicked.connect(self.show_info_text)
         self.vertical.insertWidget(0, self.info_button)
 
         title1 = QtWidgets.QLabel("Tartuntataudin ominaisuudet")
@@ -396,6 +397,16 @@ class GUI(QtWidgets.QMainWindow):
             # Jotta simulaatiota ei voisi "ajaa" muutoin kuin valitsemalla "Aloita alusta"
             self.start_button.setEnabled(False)
             self.stop_button.setEnabled(False)
+
+    def show_info_text(self):
+        """
+        Käyttäjän painaessa Help-nappia näyttää ikkunan, joka sisältää ohjeita simulaation ajoon.
+        """
+        self.stop_timer()
+        with open("./text/info_text.txt", "rb") as f:
+            msg = f.read()
+        msg_text = msg.decode("utf-8")
+        QtWidgets.QMessageBox.about(self, "Ohjeet", msg_text)
 
     def start_again(self):
         # Poistetaan body graphichs itemit scenestä
