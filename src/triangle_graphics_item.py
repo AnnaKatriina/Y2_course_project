@@ -13,7 +13,7 @@ class TriangleGraphicsItem(QtWidgets.QGraphicsPolygonItem, BodyGraphicsItem):
         triangle.append(QtCore.QPointF(self.square_size / 2, 0))  # kärki
         triangle.append(QtCore.QPointF(0, self.square_size))  # vasen alakulma
         triangle.append(QtCore.QPointF(self.square_size, self.square_size))  # oikea alakulma
-        triangle.append(QtCore.QPointF(self.square_size / 2, 0))  # Tip
+        triangle.append(QtCore.QPointF(self.square_size / 2, 0))  # kärki
 
-        # Set this newly created polygon as this Item's polygon.
+        # Asetetaan kuvio itemin monikulmioksi
         self.setPolygon(triangle)
