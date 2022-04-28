@@ -59,7 +59,7 @@ class GUI(QtWidgets.QMainWindow):
 
     def init_window(self):
         # setGeometry(left, top, width, height)
-        self.setGeometry(100, 100, 1150, 900)
+        self.setGeometry(100, 80, 1150, 900)
         self.setWindowTitle("Tartuntatautisimulaatio")
         self.show()
 
@@ -145,8 +145,8 @@ class GUI(QtWidgets.QMainWindow):
         self.number_infected.validator().setRange(0, 400)
         self.top_layout.addRow("Sairastuneiden määrä", self.number_infected)
 
-        title4 = QtWidgets.QLabel("\n")
-        self.top_layout.addRow(title4)
+        #title4 = QtWidgets.QLabel("\n")
+        #self.top_layout.addRow(title4)
 
         self.init_color_info()
 
