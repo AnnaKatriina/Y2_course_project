@@ -2,6 +2,7 @@ from PyQt5 import QtWidgets, QtCore, QtGui
 from body_graphics_item import BodyGraphicsItem
 from rectangle_graphics_item import RectangleGraphicsItem
 from triangle_graphics_item import TriangleGraphicsItem
+from cross_graphics_item import CrossGraphicsItem
 from careless import Careless
 from avoider import Avoider
 from nurse import Nurse
@@ -125,7 +126,7 @@ class GUI(QtWidgets.QMainWindow):
         self.nurse = QtWidgets.QLineEdit()
         self.nurse.setValidator(QtGui.QIntValidator())
         self.nurse.validator().setRange(0, 400)
-        self.top_layout.addRow("Hoitaja [kolmio]", self.nurse)
+        self.top_layout.addRow("Hoitaja [risti]", self.nurse)
 
         self.avoider = QtWidgets.QLineEdit()
         self.avoider.setValidator(QtGui.QIntValidator())
@@ -135,7 +136,7 @@ class GUI(QtWidgets.QMainWindow):
         self.partier = QtWidgets.QLineEdit()
         self.partier.setValidator(QtGui.QIntValidator())
         self.partier.validator().setRange(0, 400)
-        self.top_layout.addRow("Juhlija [neliö]", self.partier)
+        self.top_layout.addRow("Juhlija [kolmio]", self.partier)
 
         title3 = QtWidgets.QLabel("\n")
         self.top_layout.addRow(title3)
@@ -322,9 +323,9 @@ class GUI(QtWidgets.QMainWindow):
                 elif isinstance(body.brain, Avoider):
                     graphic_item = RectangleGraphicsItem(body, square_size=self.square_size)
                 elif isinstance(body.brain, Nurse):
-                    graphic_item = TriangleGraphicsItem(body, square_size=self.square_size)
+                    graphic_item = CrossGraphicsItem(body, square_size=self.square_size)
                 elif isinstance(body.brain, Partier):
-                    graphic_item = RectangleGraphicsItem(body, square_size=self.square_size)
+                    graphic_item = TriangleGraphicsItem(body, square_size=self.square_size)
                 else:
                     graphic_item = BodyGraphicsItem(body, square_size=self.square_size)
                 self.scene.addItem(graphic_item)
