@@ -5,6 +5,7 @@ from triangle_graphics_item import TriangleGraphicsItem
 from careless import Careless
 from avoider import Avoider
 from nurse import Nurse
+from partier import Partier
 
 
 class GUI(QtWidgets.QMainWindow):
@@ -130,6 +131,11 @@ class GUI(QtWidgets.QMainWindow):
         self.avoider.setValidator(QtGui.QIntValidator())
         self.avoider.validator().setRange(0, 400)
         self.top_layout.addRow("Välttelijä [neliö]", self.avoider)
+
+        self.partier = QtWidgets.QLineEdit()
+        self.partier.setValidator(QtGui.QIntValidator())
+        self.partier.validator().setRange(0, 400)
+        self.top_layout.addRow("Juhlija [neliö]", self.partier)
 
         title3 = QtWidgets.QLabel("\n")
         self.top_layout.addRow(title3)
@@ -266,6 +272,12 @@ class GUI(QtWidgets.QMainWindow):
         else:
             avoider_number = 0
 
+        partier_number_text = self.partier.text()
+        if partier_number_text:
+            partier_number = int(partier_number_text)
+        else:
+            partier_number = 0
+
         infected_number_text = self.number_infected.text()
         if infected_number_text:
             infected_number = int(infected_number_text)
@@ -274,11 +286,11 @@ class GUI(QtWidgets.QMainWindow):
 
         # Tarkistetaan, ettei hahmoja ole liikaa:
         world_size = self.world.get_width()*self.world.get_height()
-        if careless_number + nurse_number + avoider_number > world_size:
+        if careless_number + nurse_number + avoider_number + partier_number > world_size:
             # Virheilmoitus:
             self.show_too_many_people()
         else:
-            self.world.add_several_people(careless_number, nurse_number, avoider_number)
+            self.world.add_several_people(careless_number, nurse_number, avoider_number, partier_number)
             self.world.infect_several_people(infected_number)
 
             self.add_body_graphics_items()
@@ -311,6 +323,8 @@ class GUI(QtWidgets.QMainWindow):
                     graphic_item = RectangleGraphicsItem(body, square_size=self.square_size)
                 elif isinstance(body.brain, Nurse):
                     graphic_item = TriangleGraphicsItem(body, square_size=self.square_size)
+                elif isinstance(body.brain, Partier):
+                    graphic_item = RectangleGraphicsItem(body, square_size=self.square_size)
                 else:
                     graphic_item = BodyGraphicsItem(body, square_size=self.square_size)
                 self.scene.addItem(graphic_item)
