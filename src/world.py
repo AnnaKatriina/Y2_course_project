@@ -19,7 +19,6 @@ class World:
         # Alustetaan maailman ruudut kaksiuloitteisena listana:
         self.squares = [[Square() for j in range(self.height)] for i in range(self.width)]
         self.people = []            # maailmassa olevat hahmot
-        self.turn = 0               # indeksi, joka määrää minkä hahmon on "vuoro" liikkua
         self.disease = disease    # simulaation sairaus, Disease-olio
 
         self.removed_people = []
