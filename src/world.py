@@ -7,6 +7,7 @@ from body import Body
 from careless import Careless
 from nurse import Nurse
 from avoider import Avoider
+from partier import Partier
 
 
 class World:
@@ -82,7 +83,7 @@ class World:
         else:
             return False
 
-    def add_several_people(self, careless_number, nurse_number, avoider_number):
+    def add_several_people(self, careless_number, nurse_number, avoider_number, partier_number):
         """
         Alustaa simulaatioon useita hahmoja satunnaisiin sijainteihin.
         """
@@ -109,6 +110,13 @@ class World:
             coords_list.remove(coordinates)
             body = Body(k + 52)
             brain = Avoider(body)
+            body.set_brain(brain)
+            self.add_person(body, coordinates, Direction.SOUTH)
+        for k in range(partier_number):
+            coordinates = random.choice(coords_list)
+            coords_list.remove(coordinates)
+            body = Body(k + 62)
+            brain = Partier(body)
             body.set_brain(brain)
             self.add_person(body, coordinates, Direction.SOUTH)
 
