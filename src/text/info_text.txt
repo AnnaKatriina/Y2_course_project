@@ -7,5 +7,5 @@ Tartuttavuusaika: 42 kierrosta
 Tartunnan todennäköisyys: 80 %
 Kuolleisuus: 3 %
 
-Sen jälkeen syötä kenttiin haluamasi määrät kutakin hahmotyyppiä. Hahmotyypeistä Huoleton liikkuu tilassa satunnaisesti, Hoitaja etsii terveitä hahmoja ja rokottaa niitä ja Välttelijä välttelee sairastuneita hahmoja. 
+Sen jälkeen syötä kenttiin haluamasi määrät kutakin hahmotyyppiä. Hahmotyypeistä Huoleton liikkuu tilassa satunnaisesti, Hoitaja etsii terveitä hahmoja ja rokottaa niitä, Välttelijä välttelee sairastuneita hahmoja ja Juhlija pyrkii sinne, missä on muita hahmoja. 
 Lopuksi syötä sairastuneiden määrä, ja valitse Alusta simulaatio. Voit aloittaa tai pysäyttää simulaation Start- ja Stop- nappeja painamalla. 
