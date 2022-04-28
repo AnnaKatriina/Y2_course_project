@@ -33,6 +33,62 @@ class Coordinates:
         new_coords = Coordinates(old_x+distance_step_x * distance, old_y+distance_step_y * distance)
         return new_coords    # huom. new_coords voi sisältää negatiivisia arvoja
 
+    def get_nearby_in_section(self, distance, direction):
+        """
+        Palauttaa koordinaatit annetussa suunnassa olevassa lohkossa.
+        """
+        coords_in_section = []
+        if direction == Direction.SOUTH:
+            # y suurenee, eli alkuperäisten koordinaattien rivi ja rivit niiden alapuolelta:
+            for i in range(0, distance + 1):
+                new_y = self.get_y() + i
+                # Lisätään ensin samassa sarakkeessa ja sen oikealla puolella olevat koordinaatit:
+                for j in range(0, distance + 1):
+                    new_coords = Coordinates(self.get_x() + j, new_y)
+                    coords_in_section.append(new_coords)
+                # Jotta samaa saraketta ei lisättäisi kahta kertaa,
+                # lisätään alkup. koord. sarakkeen vasemmalla puolella olevat koordinaatit:
+                for j in range(1, distance + 1):
+                    if self.get_x() - j >= 0:
+                        new_coords = Coordinates(self.get_x() - j, new_y)
+                        coords_in_section.append(new_coords)
+        if direction == Direction.NORTH:
+            # y pienenee, eli alkuperäisen koordinaattien rivi ja rivit alkup. koord. yläpuolelta:
+            for i in range(0, distance + 1):
+                if self.get_y() - i >= 0:
+                    new_y = self.get_y() - i
+                    for j in range(0, distance + 1):
+                        new_coords = Coordinates(self.get_x() + j, new_y)
+                        coords_in_section.append(new_coords)
+                    for j in range(1, distance + 1):
+                        if self.get_x() - j >= 0:
+                            new_coords = Coordinates(self.get_x() - j, new_y)
+                            coords_in_section.append(new_coords)
+        if direction == Direction.WEST:
+            # x pienenee, eli alkuperäisen koordinaattien rivi ja rivit alkup. koord. vasemmalta puolelta:
+            for i in range(0, distance + 1):
+                if self.get_x() - i >= 0:
+                    new_x = self.get_x() - i
+                    for j in range(0, distance + 1):
+                        new_coords = Coordinates(new_x, self.get_y() + j)
+                        coords_in_section.append(new_coords)
+                    for j in range(1, distance + 1):
+                        if self.get_y() - j >= 0:
+                            new_coords = Coordinates(new_x, self.get_y() - j)
+                            coords_in_section.append(new_coords)
+        if direction == Direction.EAST:
+            # x suurenee, eli alkuperäisten koordinaattien rivi ja rivit niiden alapuolelta:
+            for i in range(0, distance + 1):
+                new_x = self.get_x() + i
+                for j in range(0, distance + 1):
+                    new_coords = Coordinates(new_x, self.get_y() + j)
+                    coords_in_section.append(new_coords)
+                for j in range(1, distance + 1):
+                    if self.get_y() - j >= 0:
+                        new_coords = Coordinates(new_x, self.get_y() - j)
+                        coords_in_section.append(new_coords)
+        return coords_in_section
+
     def get_adjacent(self, distance):
         """
         distance: ruutujen määrä (int, > 0)
