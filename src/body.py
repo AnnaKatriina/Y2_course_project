@@ -51,6 +51,12 @@ class Body:
     def get_location(self):
         return self.location
 
+    def get_facing(self):
+        return self.facing
+
+    def set_facing(self, direction):
+        self.facing = direction
+
     def set_world(self, world, location, facing):
         """
         Asettaa hahmolle maailman.
