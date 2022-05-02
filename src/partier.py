@@ -11,10 +11,24 @@ class Partier(Brain):
         super().__init__(body)
 
     def move_body(self):
-        # Jos ei löydä muita hahmoja, liikku eteenpäin tai kääntyy, jos ei pysty liikkumaan
+        # Jos ei löydä muita hahmoja, liikkuu eteenpäin tai kääntyy, jos ei pysty liikkumaan
         next_direction = self.determine_direction()
         if next_direction:
             self.body.move(1, next_direction)
+            self.body.set_facing(next_direction)
+
+        else:
+            turned = 0
+            while turned < 360:
+                facing = self.body.get_facing()
+                if self.body.move(1, facing):
+                    # hahmo onnistui siirtymään
+                    break
+                else:
+                    # Käänny
+                    new_facing = Direction.get_next_clockwise(facing)
+                    self.body.set_facing(new_facing)
+                    turned += 90
 
     def get_nearby_people(self, direction):
         """
