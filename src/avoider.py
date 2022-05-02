@@ -11,11 +11,6 @@ class Avoider(Brain):
     Jos esimerkiksi x-suunnassa on tartuttava hahmo, välttelijä yrittää siirtyä x-suunnassa toiseen suuntaan.
     Jos tällä tavalla hahmo siirtyisi lähemmäs tai yhtä lähelle tartuttavaa hahmoa, se jää paikalleen.
 
-    Toteutetaan tämä algoritmilla, joka ensin tarkistaa, onko tietyllä etäisyydellä x- tai y-suunnassa
-    tartuttavia hahmoja. Jos esimerkiksi x-suunnassa on tartuttava hahmo, hahmotyyppi 1 yrittää siirtyä
-    x-suunnassa toiseen suuntaan. Jos tällä tavalla hahmo siirtyisi lähemmäs tai yhtä lähelle tartuttavaa hahmoa,
-    se jää paikalleen.
-
     Välttelijä näkee kolmen ruudun päähän.
 
     """
@@ -23,7 +18,7 @@ class Avoider(Brain):
         super().__init__(body)
 
     def move_body(self):
-        # If not determine_direction():
+        # Jos uutta suuntaa ei löydy:
         # Pysy paikallaan
         next_direction = self.determine_direction()
         if next_direction:
