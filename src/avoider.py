@@ -57,7 +57,10 @@ class Avoider(Brain):
                 infected_location = person.get_location()
                 distance_sum += new_location.get_distance_to(infected_location)
             if distance_sum > best_distance:
-                # Jos etäisyys on suurempi kuin edellisessä parhaassa suunnassa, valitaan tämä suunta
-                best_distance = distance_sum
-                new_direction = direction
+                # Jos etäisyys on suurempi kuin edellisessä parhaassa suunnassa ja suuntaan voi siirtyä,
+                # valitaan tämä suunta
+                if self.body.world.contains_coordinates(new_location):
+                    if self.body.world.get_square(new_location).is_empty():
+                        best_distance = distance_sum
+                        new_direction = direction
         return new_direction
