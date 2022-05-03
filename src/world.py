@@ -22,6 +22,10 @@ class World:
         self.disease = disease    # simulaation sairaus, Disease-olio
 
         self.removed_people = []
+        self.number_removed = 0
+
+        self.header_saved = False
+        self.simulation_round = 0
 
     def get_width(self):
         return self.width
@@ -146,7 +150,10 @@ class World:
         gui:n remove_graphics_items-metodin kautta.
 
         removed_people sisältää siis tällä kierroksella poistetut hahmot.
+
+        number_removed kertoo kaikkien kierrosten aikana poistettujen hahmojen lukumäärän.
         """
+        self.number_removed += 1
         self.removed_people.append(body)
         self.people.remove(body)
 
@@ -162,6 +169,7 @@ class World:
         Palautusarvot: simulaatio jatkuu -> True
         Simulaatio loppuu -> False
         """
+        self.simulation_round += 1
         n_people = len(self.people)
         i = 0
         while i < n_people:
@@ -190,3 +198,38 @@ class World:
         else:
             # sairastuneita ei löytynyt -> simulaatio päättyy
             return False
+
+    def save_stats(self):
+        """
+        Tallentaa simulaation tiedot joka kierrokselta .csv-tiedostoon. Tiedosto tyhjennetään
+        ennen kuin siihen kirjoitetaan tietoja. Käyttäjän niin halutessa tiedot tallennetaan käyttäjän valitsemaan
+        toiseen tiedostoon.
+
+        tartuntatautisimulaatio_stats_storage.csv: tiedosto, joka tallentaa aina kuluvan simulaation tiedot kierroksittain.
+        Aloitettaessa uusi simulaatio tiedosto tyhjennetään.
+        """
+        with open('./saved_files/tartuntatautisimulaatio_stats_storage.csv', 'a', encoding='UTF8', newline='') as file:
+            if not self.header_saved:
+                header = ['kierros', 'sairastuneita', 'parantuneita', 'menehtyneitä', 'rokotettuja']
+                i = 0
+                while i < len(header):
+                    file.write(header[i])
+                    if i == len(header)-1:
+                        file.write('\n')
+                    else:
+                        file.write(',')
+                    i += 1
+                self.header_saved = True
+            infected = 0
+            healed = 0
+            dead = self.number_removed
+            vaxxed = 0
+            for body in self.people:
+                if body.is_infected():
+                    infected += 1
+                if body.is_healed():
+                    healed += 1
+                if body.is_vaxxed():
+                    vaxxed += 1
+            simulation_round = self.simulation_round
+            file.write(str(simulation_round) + ',' + str(infected) + ',' + str(healed) + ',' + str(dead) + ',' + str(vaxxed) + '\n')
