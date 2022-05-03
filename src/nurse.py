@@ -26,10 +26,10 @@ class Nurse(Brain):
     matkan varrella kohtaamiaan muita alttiita hahmoja.
 
     """
-    def __init__(self, body):
+    def __init__(self, body, seed):
         super().__init__(body)
         self.target = None
-        self.random = random.Random(92)
+        self.random = random.Random(seed)
 
     def get_target(self):
         return self.target
