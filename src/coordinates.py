@@ -92,8 +92,8 @@ class Coordinates:
     def get_adjacent(self, distance):
         """
         distance: ruutujen määrä (int, > 0)
-        Palauttaa listan joka sisältää kaikki koordinaatit, jotka ovat vähintään distance etäisyydellä näistä koordinaateista
-        Listassa ei pitäisi olla negatiivisia koordinaatteja.
+        Palauttaa listan joka sisältää kaikki koordinaatit, jotka ovat enintään distance etäisyydellä näistä
+        koordinaateista. Lista ei sisällä negatiivisia koordinaatteja.
 
         Huom. kuvaavampi nimi metodille olisi get_nearby, sillä se etsii koordinaatteja myös muualta kuin
         viereisistä ruuduista.
