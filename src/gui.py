@@ -42,14 +42,12 @@ class GUI(QtWidgets.QMainWindow):
         self.init_menu()
 
         self.add_world_grid_items()
-        #self.add_body_graphics_items()
 
         self.timer = QtCore.QTimer()
         self.timer.timeout.connect(self.update_all_people)
-        # self.timer.start(10)  # Millisekuntia
 
     def start_timer(self):
-        self.timer.start(1500)
+        self.timer.start(1500)  # Millisekuntia
         self.start_button.setEnabled(False)
         self.stop_button.setEnabled(True)
 
@@ -79,7 +77,7 @@ class GUI(QtWidgets.QMainWindow):
         # Tätä voisi jakaa useampiin metodeihin?
 
         self.info_button = QtWidgets.QPushButton("Ohjeet")
-        # Lisätään ohjeet-painikkeeseen kysymysmerkin kuva
+        # Lisää ohjeet-painikkeeseen kysymysmerkin kuva:
         info_icon = QtGui.QIcon(QtWidgets.QApplication.style().standardIcon
                                 (QtWidgets.QStyle.SP_TitleBarContextHelpButton))
         self.info_button.setIcon(info_icon)
@@ -138,7 +136,8 @@ class GUI(QtWidgets.QMainWindow):
         self.partier.validator().setRange(0, 400)
         self.top_layout.addRow("Juhlija [kolmio]", self.partier)
 
-        title3 = QtWidgets.QLabel("\n")
+        # Lisätään tyhjä rivi sairastuneiden määrän erottamiseksi hahmotyyppien alustuksesta:
+        title3 = QtWidgets.QLabel(" ")
         self.top_layout.addRow(title3)
 
         self.number_infected = QtWidgets.QLineEdit()
@@ -146,9 +145,8 @@ class GUI(QtWidgets.QMainWindow):
         self.number_infected.validator().setRange(0, 400)
         self.top_layout.addRow("Sairastuneiden määrä", self.number_infected)
 
-        #title4 = QtWidgets.QLabel("\n")
-        #self.top_layout.addRow(title4)
-
+        title4 = QtWidgets.QLabel("Värikoodit")
+        self.top_layout.addRow(title4)
         self.init_color_info()
 
         self.in_button = QtWidgets.QPushButton("Alusta simulaatio")
@@ -228,11 +226,11 @@ class GUI(QtWidgets.QMainWindow):
         self.color_info_layout.addWidget(info_text5, 4, 1)
 
     def init_simulation(self):
-        # Tyhjennetään varastotiedosto ennen kuin uusi simulaatio aloitetaan
+        # Tyhjennetään väliaikainen varastotiedosto ennen kuin uusi simulaatio aloitetaan
         with open('./saved_files/tartuntatautisimulaatio_stats_storage.csv', 'w') as file:
             file.truncate(0)
         # Jos kenttiä ei ole täytetty, käytetään oletusarvoja (main.py)
-        # Sairaus
+        # Sairaus:
         inc_period = self.incubation.text()
         if inc_period:
             self.world.disease.incubation_period = int(inc_period)
@@ -256,7 +254,7 @@ class GUI(QtWidgets.QMainWindow):
             else:
                 self.world.disease.case_fatality_rate = float(fatality)
 
-        # Hahmot
+        # Hahmot:
         # Jos käyttäjä jättää kentän tyhjäksi, ohjelma tulkitsee syötteen nollana.
         careless_number_text = self.careless.text()
         if careless_number_text:
