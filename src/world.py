@@ -105,7 +105,7 @@ class World:
             coordinates = random.choice(coords_list)
             coords_list.remove(coordinates)
             body = Body(j + 32)
-            brain = Nurse(body)
+            brain = Nurse(body, j + 32)
             body.set_brain(brain)
             self.add_person(body, coordinates, Direction.SOUTH)
         for k in range(avoider_number):
