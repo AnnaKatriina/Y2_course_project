@@ -228,7 +228,10 @@ class GUI(QtWidgets.QMainWindow):
         self.color_info_layout.addWidget(info_text5, 4, 1)
 
     def init_simulation(self):
-        # Jos kenttiä ei ole täytetty, käytetään oletusarvoja (main.py)?
+        # Tyhjennetään varastotiedosto ennen kuin uusi simulaatio aloitetaan
+        with open('./saved_files/tartuntatautisimulaatio_stats_storage.csv', 'w') as file:
+            file.truncate(0)
+        # Jos kenttiä ei ole täytetty, käytetään oletusarvoja (main.py)
         # Sairaus
         inc_period = self.incubation.text()
         if inc_period:
@@ -362,6 +365,8 @@ class GUI(QtWidgets.QMainWindow):
             self.remove_body_graphics_items()
             for item in self.get_graphics_items():
                 item.updateAll()
+            # tallennetaan tilanne:
+            self.world.save_stats()
         else:
             # Päivitetään hahmojen värit ja paikat havainnollisuuden vuoksi
             self.remove_body_graphics_items()
@@ -402,6 +407,7 @@ class GUI(QtWidgets.QMainWindow):
                                "ovat saaneet taudin tai rokotuksen.")
         msg.setWindowTitle("Tartuntatautisimulaatio")
         new_round = msg.addButton("Aloita uusi", QtWidgets.QMessageBox.AcceptRole)
+        save = msg.addButton("Tallenna tiedot", QtWidgets.QMessageBox.ActionRole)
         close = msg.addButton("Sulje", QtWidgets.QMessageBox.RejectRole)
         #msg.setDefaultButton()
 
@@ -412,6 +418,19 @@ class GUI(QtWidgets.QMainWindow):
             # Jotta simulaatiota ei voisi "ajaa" muutoin kuin valitsemalla "Aloita alusta"
             self.start_button.setEnabled(False)
             self.stop_button.setEnabled(False)
+        if msg.clickedButton() == save:
+            self.save_stats_to_file()
+            self.start_button.setEnabled(False)
+            self.stop_button.setEnabled(False)
+
+    def save_stats_to_file(self):
+        file_filter = 'Data File (*.csv))'
+        filename = QtWidgets.QFileDialog.getSaveFileName(self, 'Tallenna simulaation tiedot', filter=file_filter)
+        if not filename[0] == '':
+            with open(filename[0], 'w') as new_file, \
+                    open('./saved_files/tartuntatautisimulaatio_stats_storage.csv', 'r') as storage_file:
+                for line in storage_file:
+                    new_file.write(line)
 
     def show_info_text(self):
         """
@@ -435,6 +454,10 @@ class GUI(QtWidgets.QMainWindow):
         self.world.reset_removed_people()
         # Alustetaan ruudut uudestaan tyhjiksi
         self.world.reset_squares()
+
+        # Tyhjennä tiedosto, johon tallennetaan simulaation tietoja:
+        with open('./saved_files/tartuntatautisimulaatio_stats_storage.csv', 'w') as file:
+            file.truncate(0)
 
         self.in_button.setEnabled(True)
         self.start_button.setEnabled(False)
