@@ -50,7 +50,7 @@ class Test(unittest.TestCase):
         Maailman koko on 15x15 ruutua, joten oikean alakulman koordinaatit ovat (14, 14)
         """
         location = Coordinates(14, 15)
-        location2 = Coordinates(16,12)
+        location2 = Coordinates(16, 12)
         self.assertFalse(self.test_world.get_square(location))
         self.assertFalse(self.test_world.get_square(location2))
 
@@ -96,6 +96,34 @@ class Test(unittest.TestCase):
         body3.vaxxed = True
 
         self.assertFalse(self.test_world.one_round())
+
+    def test_neighboring(self):
+        """
+        Tilanne, jossa hahmot ovat vierekkäin ja voivat vuorovaikuttaa keskenään.
+        """
+
+        self.test_world.reset_people()
+        self.test_world.reset_squares()
+
+        first_location = Coordinates(0, 0)
+        first_body = Body(42)
+        first_brain = Careless(first_body, 42)
+        first_body.set_brain(first_brain)
+        self.test_world.add_person(first_body, first_location, Direction.SOUTH)
+
+        second_location = Coordinates(1, 2)
+        second_body = Body(52)
+        second_brain = Careless(second_body, 52)
+        second_body.set_brain(second_brain)
+        self.test_world.add_person(second_body, second_location, Direction.WEST)
+        second_body.infected = True
+
+        # Hahmot ovat vierekkäisissä ruuduissa, kun kierroksia on kulunut kolme
+        self.test_world.one_round()
+        self.test_world.one_round()
+        self.test_world.one_round()
+
+        self.assertTrue(first_body.get_location().is_neighboring(second_body.get_location()))
 
 
 if __name__ == "__main__":
