@@ -12,7 +12,7 @@ from partier import Partier
 
 class World:
 
-    def __init__(self, disease, width, height):
+    def __init__(self, disease, width, height, seed):
         # Maailman korkeus ja leveys ilmoitetaan ruutujen määränä
         self.width = width
         self.height = height
@@ -26,6 +26,11 @@ class World:
 
         self.header_saved = False
         self.simulation_round = 0
+
+        self.random = random.Random(seed)
+
+    def set_random_seed(self, seed):
+        self.random = random.Random(seed)
 
     def get_width(self):
         return self.width
@@ -90,11 +95,11 @@ class World:
         """
         Alustaa simulaatioon useita hahmoja satunnaisiin sijainteihin.
         """
-        seed = 72
-        random.seed(seed)
+        #seed = 72   # vaihtoehto: käyttäjän määrittämä seed?
+        #random.seed(seed)
         coords_list = Coordinates.get_all_coords(self.height, self.width)
         for i in range(careless_number):
-            coordinates = random.choice(coords_list)
+            coordinates = self.random.choice(coords_list)
             coords_list.remove(coordinates)
             body = Body(i+42)
             brain = Careless(body, i+42)
@@ -102,21 +107,21 @@ class World:
             self.add_person(body, coordinates, Direction.SOUTH)
             # body.infect()   toimii vasta kun body on lisätty worldiin!!
         for j in range(nurse_number):
-            coordinates = random.choice(coords_list)
+            coordinates = self.random.choice(coords_list)
             coords_list.remove(coordinates)
             body = Body(j + 32)
             brain = Nurse(body, j + 32)
             body.set_brain(brain)
             self.add_person(body, coordinates, Direction.SOUTH)
         for k in range(avoider_number):
-            coordinates = random.choice(coords_list)
+            coordinates = self.random.choice(coords_list)
             coords_list.remove(coordinates)
             body = Body(k + 52)
             brain = Avoider(body)
             body.set_brain(brain)
             self.add_person(body, coordinates, Direction.SOUTH)
         for k in range(partier_number):
-            coordinates = random.choice(coords_list)
+            coordinates = self.random.choice(coords_list)
             coords_list.remove(coordinates)
             body = Body(k + 62)
             brain = Partier(body)
@@ -128,17 +133,17 @@ class World:
         Käytetään simulaation alustuksessa. Käyttäjä antaa määrän, ja metodi valitsee satunnaisesti maailmasta
         hahmot, jotka sairastuvat.
         """
-        seed = 33
-        random.seed(seed)
+        #seed = 72   # vaihtoehto: käyttäjän määrittämä seed??
+        #random.seed(seed)
         i = 0
         people_list = self.get_people()
         # Estetään ohjelman joutuminen ikuiseen looppiin:
         if len(people_list) < number_infected:
             number_infected = len(people_list)
         while i < number_infected:
-            person = random.choice(people_list)
+            person = self.random.choice(people_list)
             while person.is_infected():
-                person = random.choice(people_list)
+                person = self.random.choice(people_list)
             person.infected = True
             i += 1
 
