@@ -74,7 +74,6 @@ class GUI(QtWidgets.QMainWindow):
         """
         Simulaation sairauden alustamiseen liittyvät kentät ja painikkeet:
         """
-        # Tätä voisi jakaa useampiin metodeihin?
 
         self.info_button = QtWidgets.QPushButton("Ohjeet")
         # Lisää ohjeet-painikkeeseen kysymysmerkin kuva:
@@ -110,7 +109,43 @@ class GUI(QtWidgets.QMainWindow):
         self.top_layout.addRow("Kuolleisuus (%)", self.fatality)
 
         """
-        Simulaation hahmojen alustamiseen liittyvät valikot: 
+        Simulaation hahmojen alustamiseen liittyvät kentät:
+        """
+        self.init_people_menu()
+
+        self.random_seed = QtWidgets.QLineEdit()
+        self.random_seed.setValidator(QtGui.QIntValidator())
+        self.random_seed.validator().setRange(0, 4000)
+        self.top_layout.addRow("random seed", self.random_seed)
+
+        title4 = QtWidgets.QLabel("Värikoodit")
+        self.top_layout.addRow(title4)
+        self.init_color_info()
+
+        self.in_button = QtWidgets.QPushButton("Alusta simulaatio")
+        self.in_button.clicked.connect(self.init_simulation)
+        self.buttons_layout.addWidget(self.in_button)
+
+        """
+        Simulaation aloitus- ja pysäytyspainikkeet:
+        """
+        self.start_button = QtWidgets.QPushButton("Start")
+        self.start_button.clicked.connect(self.start_timer)
+        self.start_button.setEnabled(False)
+        self.buttons_layout.addWidget(self.start_button)
+
+        self.stop_button = QtWidgets.QPushButton("Stop")
+        self.stop_button.clicked.connect(self.stop_timer)
+        self.stop_button.setEnabled(False)
+        self.buttons_layout.addWidget(self.stop_button)
+
+        self.test_messagebox = QtWidgets.QPushButton("Aloita alusta")
+        self.test_messagebox.clicked.connect(self.start_again)
+        self.buttons_layout.addWidget(self.test_messagebox)
+
+    def init_people_menu(self):
+        """
+        Lisää valikkoon simulaation hahmojen alustamiseen liittyvät kentät.
         """
 
         title2 = QtWidgets.QLabel("Simulaation hahmotyypit")
@@ -144,36 +179,6 @@ class GUI(QtWidgets.QMainWindow):
         self.number_infected.setValidator(QtGui.QIntValidator())
         self.number_infected.validator().setRange(0, 400)
         self.top_layout.addRow("Sairastuneiden määrä", self.number_infected)
-
-        self.random_seed = QtWidgets.QLineEdit()
-        self.random_seed.setValidator(QtGui.QIntValidator())
-        self.random_seed.validator().setRange(0, 4000)
-        self.top_layout.addRow("random seed", self.random_seed)
-
-        title4 = QtWidgets.QLabel("Värikoodit")
-        self.top_layout.addRow(title4)
-        self.init_color_info()
-
-        self.in_button = QtWidgets.QPushButton("Alusta simulaatio")
-        self.in_button.clicked.connect(self.init_simulation)
-        self.buttons_layout.addWidget(self.in_button)
-
-        """
-        Simulaation aloitus- ja pysäytyspainikkeet:
-        """
-        self.start_button = QtWidgets.QPushButton("Start")
-        self.start_button.clicked.connect(self.start_timer)
-        self.start_button.setEnabled(False)
-        self.buttons_layout.addWidget(self.start_button)
-
-        self.stop_button = QtWidgets.QPushButton("Stop")
-        self.stop_button.clicked.connect(self.stop_timer)
-        self.stop_button.setEnabled(False)
-        self.buttons_layout.addWidget(self.stop_button)
-
-        self.test_messagebox = QtWidgets.QPushButton("Aloita alusta")
-        self.test_messagebox.clicked.connect(self.start_again)
-        self.buttons_layout.addWidget(self.test_messagebox)
 
     def init_color_info(self):
         """
