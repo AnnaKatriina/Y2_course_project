@@ -113,7 +113,7 @@ class GUI(QtWidgets.QMainWindow):
         Simulaation hahmojen alustamiseen liittyvät valikot: 
         """
 
-        title2 = QtWidgets.QLabel("\nSimulaation hahmotyypit")
+        title2 = QtWidgets.QLabel("Simulaation hahmotyypit")
         self.top_layout.addRow(title2)
 
         self.careless = QtWidgets.QLineEdit()
@@ -144,6 +144,11 @@ class GUI(QtWidgets.QMainWindow):
         self.number_infected.setValidator(QtGui.QIntValidator())
         self.number_infected.validator().setRange(0, 400)
         self.top_layout.addRow("Sairastuneiden määrä", self.number_infected)
+
+        self.random_seed = QtWidgets.QLineEdit()
+        self.random_seed.setValidator(QtGui.QIntValidator())
+        self.random_seed.validator().setRange(0, 4000)
+        self.top_layout.addRow("random seed", self.random_seed)
 
         title4 = QtWidgets.QLabel("Värikoodit")
         self.top_layout.addRow(title4)
@@ -285,6 +290,11 @@ class GUI(QtWidgets.QMainWindow):
             infected_number = int(infected_number_text)
         else:
             infected_number = 0
+
+        random_seed_text = self.random_seed.text()
+        if random_seed_text:
+            random_seed = int(random_seed_text)
+            self.world.set_random_seed(random_seed)
 
         # Tarkistetaan, ettei hahmoja ole liikaa:
         world_size = self.world.get_width()*self.world.get_height()
