@@ -15,7 +15,7 @@ class Test(unittest.TestCase):
         disease = Disease(incubation_period=1, contag_period=3, infect_prob=50,
                           case_fatality_rate=50)
 
-        self.test_world = World(disease, 15, 15)
+        self.test_world = World(disease, 15, 15, 72)
 
         first_location = Coordinates(0, 0)
         first_body = Body(42)
@@ -124,6 +124,34 @@ class Test(unittest.TestCase):
         self.test_world.one_round()
 
         self.assertTrue(first_body.get_location().is_neighboring(second_body.get_location()))
+
+    def test_infect(self):
+        """
+        Testaa Bodyn infect-metodia. Jos sairauden tarttumistodennäköisyys on 100,
+        hahmon pitäisi sairastua aina, kun infect() suoritetaan.
+        """
+        self.test_world.reset_people()
+        self.test_world.reset_squares()
+
+        self.test_world.disease.infect_prob = 100
+
+        first_location = Coordinates(0, 0)
+        first_body = Body(42)
+        first_brain = Careless(first_body, 42)
+        first_body.set_brain(first_brain)
+        self.test_world.add_person(first_body, first_location, Direction.SOUTH)
+
+        second_location = Coordinates(1, 2)
+        second_body = Body(99)
+        second_brain = Careless(second_body, 75)
+        second_body.set_brain(second_brain)
+        self.test_world.add_person(second_body, second_location, Direction.WEST)
+
+        first_body.infect()
+        second_body.infect()
+
+        self.assertTrue(first_body.is_infected())
+        self.assertTrue(first_body.is_infected())
 
 
 if __name__ == "__main__":
