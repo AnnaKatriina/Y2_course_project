@@ -1,5 +1,4 @@
 import random
-from coordinates import Coordinates
 
 
 class Body:
@@ -9,8 +8,8 @@ class Body:
         self.infected = False   # Is the person infected?
         self.contag = False     # Is the person contagious?
         self.vaxxed = False     # Is the person vaccinated?
-        self.healed = False     # Onko henkilö sairastanut taudin ja parantunut siitä?
-        self.sneezed = False
+        self.healed = False     # Onko hahmo sairastanut taudin ja parantunut siitä?
+        self.sneezed = False    # Onko hahmo aivastanut tällä kierroksella?
         self.disease_counter = 0   # Käytetään mittaamaan sairauden kestoa kierroksissa mitattuna
         self.world = None
         self.location = None    # Coordinates
@@ -30,6 +29,7 @@ class Body:
     def sneeze(self):
         # Aivastuksen todennäköisyys:
         sneeze_prob = 5     # %
+        # random.random() palauttaa arvon väliltä [0, 1)
         if self.random.random() <= sneeze_prob/100:   # if-lause suoritetaan sneeze_prob todennäköisyydellä
             self.sneezed = True
 
@@ -73,7 +73,7 @@ class Body:
 
     def set_brain(self, brain):
         """
-        Lisää hahmolle "aivot" eli AI:n, joka kontrolloi hahmoa
+        Lisää hahmolle "aivot" eli tekoälyn, joka kontrolloi hahmoa.
         """
         self.brain = brain
 
@@ -81,7 +81,6 @@ class Body:
         """
         Liikuttaa hahmoa tiettyyn suuntaan, jos se on mahdollista. Palauttaa True, jos
         hahmo liikkuu onnistuneesti, ja False, jos se jää paikalleen.
-
         """
         new_coords = self.location.get_coords_in_direction(distance, direction)
         # Tarkistetaan, onko ruutu maailmassa:
@@ -104,7 +103,7 @@ class Body:
         Tarkistaa, onko hahmon lähellä tartuttavia hahmoja. Jos tartuttavia hahmoja löytyy,
         hahmo saa taudin tietyllä todennäköisyydellä.
 
-        Joka loopissa infect-metodi ajetaan uudestaan, jolloin
+        Loopin joka kierroksella infect-metodi ajetaan uudestaan, jolloin
         todennäköisyys saada tauti kasvaa, kun lähellä on monta tartuttavaa hahmoa.
 
         Tarkistetaan hahmot sekä aivastus- että lähikontaktietäisyydellä
