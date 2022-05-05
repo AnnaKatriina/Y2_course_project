@@ -3,9 +3,11 @@ from body_graphics_item import BodyGraphicsItem
 
 
 class RectangleGraphicsItem(QtWidgets.QGraphicsRectItem, BodyGraphicsItem):
+
     """
-    Käytetään moniperintää, jotta saadaan yksinkertainen tapa piirtää neliön muotoinen hahmo,
-    jolla on BodyGraphicsItemin ominaisuudet.
+    Piirtää neliön muotoisen graphics itemin. Moniperinnän avulla saadaan helposti
+    yksinkertainen tapa piirtää neliön muotoinen hahmo, jolla on BodyGraphicsItemin ominaisuudet.
+
     Metodeja etsitään ensin luokasta QGraphicsRectItem.
     """
 
@@ -14,4 +16,3 @@ class RectangleGraphicsItem(QtWidgets.QGraphicsRectItem, BodyGraphicsItem):
 
     def constructShape(self):
         self.setRect(0, 0, self.square_size, self.square_size)
-
