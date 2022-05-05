@@ -18,13 +18,13 @@ class GUI(QtWidgets.QMainWindow):
         self.vertical = QtWidgets.QVBoxLayout()     # Valikko
         self.horizontal = QtWidgets.QHBoxLayout()   # Valikko ja View vierekkäin (tämä on outer layout)
 
-        # Vertical layout is added inside the horizontal layout:
+        # Vertical layout lisätään horizontal layoutin sisälle:
         self.horizontal.insertLayout(0, self.vertical)
 
         # Valikossa ylhäällä on FormLayout ja alhaalla vertical layout
         self.top_layout = QtWidgets.QFormLayout()
         self.buttons_layout = QtWidgets.QVBoxLayout()
-        # Sisällytetään kenttä-layout ja painikkeet-layout valikkolayoutin sisälle:
+        # Sisällytetään kenttä-layout ja painikkeet-layout valikko-layoutin sisälle:
         self.vertical.addLayout(self.top_layout)
         self.vertical.addLayout(self.buttons_layout)
 
@@ -43,6 +43,7 @@ class GUI(QtWidgets.QMainWindow):
 
         self.add_world_grid_items()
 
+        # Ajastin kutsuu update_all_people-metodia tietyn aikavälin välein
         self.timer = QtCore.QTimer()
         self.timer.timeout.connect(self.update_all_people)
 
@@ -71,7 +72,10 @@ class GUI(QtWidgets.QMainWindow):
         self.horizontal.addWidget(self.view)
 
     def init_menu(self):
+
         """
+        Lisää graafisen käyttöliittymän vasemmassa reunassa olevan valikon.
+
         Simulaation sairauden alustamiseen liittyvät kentät ja painikkeet:
         """
 
@@ -88,12 +92,12 @@ class GUI(QtWidgets.QMainWindow):
 
         self.incubation = QtWidgets.QLineEdit()
         self.incubation.setValidator(QtGui.QIntValidator())
-        self.incubation.validator().setRange(0, 1000)
+        self.incubation.validator().setRange(0, 2000)
         self.top_layout.addRow("Itämisaika (kierrosta)", self.incubation)
 
         self.contag = QtWidgets.QLineEdit()
         self.contag.setValidator(QtGui.QIntValidator())
-        self.contag.validator().setRange(0, 1000)
+        self.contag.validator().setRange(0, 2000)
         self.top_layout.addRow("Tartuttavuusaika (kierrosta)", self.contag)
 
         self.infect = QtWidgets.QLineEdit()
@@ -118,17 +122,22 @@ class GUI(QtWidgets.QMainWindow):
         self.random_seed.validator().setRange(0, 4000)
         self.top_layout.addRow("random seed", self.random_seed)
 
+        """
+        Värikoodien selitteet:
+        """
+
         title4 = QtWidgets.QLabel("Värikoodit")
         self.top_layout.addRow(title4)
         self.init_color_info()
+
+        """
+        Simulaation aloitus- ja pysäytyspainikkeet:
+        """
 
         self.in_button = QtWidgets.QPushButton("Alusta simulaatio")
         self.in_button.clicked.connect(self.init_simulation)
         self.buttons_layout.addWidget(self.in_button)
 
-        """
-        Simulaation aloitus- ja pysäytyspainikkeet:
-        """
         self.start_button = QtWidgets.QPushButton("Start")
         self.start_button.clicked.connect(self.start_timer)
         self.start_button.setEnabled(False)
@@ -139,11 +148,12 @@ class GUI(QtWidgets.QMainWindow):
         self.stop_button.setEnabled(False)
         self.buttons_layout.addWidget(self.stop_button)
 
-        self.test_messagebox = QtWidgets.QPushButton("Aloita alusta")
-        self.test_messagebox.clicked.connect(self.start_again)
-        self.buttons_layout.addWidget(self.test_messagebox)
+        self.restart_button = QtWidgets.QPushButton("Aloita alusta")
+        self.restart_button.clicked.connect(self.start_again)
+        self.buttons_layout.addWidget(self.restart_button)
 
     def init_people_menu(self):
+
         """
         Lisää valikkoon simulaation hahmojen alustamiseen liittyvät kentät.
         """
@@ -181,6 +191,7 @@ class GUI(QtWidgets.QMainWindow):
         self.top_layout.addRow("Sairastuneiden määrä", self.number_infected)
 
     def init_color_info(self):
+
         """
         Lisää valikkoon selitetekstit hahmojen värien merkityksestä.
         """
@@ -239,7 +250,7 @@ class GUI(QtWidgets.QMainWindow):
         # Tyhjennetään väliaikainen varastotiedosto ennen kuin uusi simulaatio aloitetaan
         with open('./saved_files/tartuntatautisimulaatio_stats_storage.csv', 'w') as file:
             file.truncate(0)
-        # Jos kenttiä ei ole täytetty, käytetään oletusarvoja (main.py)
+        # Jos kenttiä ei ole täytetty, käytetään oletusarvoja (kts. main.py)
         # Sairaus:
         inc_period = self.incubation.text()
         if inc_period:
@@ -302,7 +313,7 @@ class GUI(QtWidgets.QMainWindow):
             self.world.set_random_seed(random_seed)
 
         # Tarkistetaan, ettei hahmoja ole liikaa:
-        world_size = self.world.get_width()*self.world.get_height()
+        world_size = self.world.get_width() * self.world.get_height()
         if careless_number + nurse_number + avoider_number + partier_number > world_size:
             # Virheilmoitus:
             self.show_too_many_people()
@@ -317,21 +328,27 @@ class GUI(QtWidgets.QMainWindow):
 
     def add_world_grid_items(self):
 
+        """
+        Lisää ruudut maailmaan.
+        """
+
         for i in range(self.world.get_width()):
             for j in range(self.world.get_height()):
-                # lisää ruutu
+                # Lisää ruutu
                 x = i * self.square_size
                 y = j * self.square_size
                 square = QtWidgets.QGraphicsRectItem(x, y, self.square_size, self.square_size)
-                color = QtGui.QColor(245, 245, 245)
+                color = QtGui.QColor(245, 245, 245)     # vaaleanharmaa
                 brush = QtGui.QBrush(color)
                 square.setBrush(brush)
                 self.scene.addItem(square)
 
     def add_body_graphics_items(self):
+
         """
         Lisää kullekkin hahmolle oikean muotoisen graphics itemin.
         """
+
         for body in self.world.people:
             if body not in self.added_people:
                 if isinstance(body.brain, Careless):
@@ -349,6 +366,11 @@ class GUI(QtWidgets.QMainWindow):
                 self.added_graphics_items.append(graphic_item)
 
     def remove_body_graphics_items(self):
+
+        """
+        Poistaa menehtyneiden hahmojen graphics itemit simulaatiosta.
+        """
+
         # Haetaan tällä vuorolla poistetut hahmot:
         removed_people = self.world.get_removed_people()
         # Lista voi olla tyhjä:
@@ -370,45 +392,55 @@ class GUI(QtWidgets.QMainWindow):
         return self.added_graphics_items
 
     def update_all_people(self):
-        # if one_round
-        # else: pysäytä simulaatio ja näytä ilmoitus simulaation päättymisestä
-        # Vaihtoehto: aloita uusi simulaatio
+
+        """
+        Päivittää simulaation graphics itemit vastaamaan hahmojen tilaa.
+        Jos simulaatio ei jatku, pysäytä simulaatio ja anna mahdollisuus tallentaa tiedot tai aloittaa
+        uusi simulaatio.
+        """
+
         if self.world.one_round():
             # Poistetaan mahdollisten kuolleiden hahmojen graphics itemit:
             self.remove_body_graphics_items()
             for item in self.get_graphics_items():
                 item.updateAll()
-            # tallennetaan tilanne:
+            # Tallennetaan tilanne:
             self.world.save_stats()
         else:
             # Päivitetään hahmojen värit ja paikat havainnollisuuden vuoksi
             self.remove_body_graphics_items()
             for item in self.get_graphics_items():
                 item.updateAll()
+            # Näytetään viestilaatikko simulaation päättymisestä
             self.show_end_dialog()
 
     def show_too_many_people(self):
+
         """
         Teksti, joka näytetään, jos käyttäjä yrittää lisätä simulaatioon enemmän hahmoja kuin maailmassa
         on ruutuja.
         """
+
         world_size = self.world.get_height()*self.world.get_width()
         self.err_too_many = QtWidgets.QLabel(f"Syötä yhteensä enintään {world_size} hahmoa")
         self.err_too_many.setStyleSheet('color: red')
-        # Asettamalla indeksiksi 1 teksti lisätään alusta-napin yläpuolelle
+        # Asettamalla indeksiksi 1 teksti lisätään Alusta simulaatio-napin yläpuolelle
         self.buttons_layout.insertWidget(1, self.err_too_many)
         # Viesti näkyy ruudulla lyhyen aikaa:
         QtCore.QTimer.singleShot(4000, self.err_too_many.deleteLater)
 
     def show_end_dialog(self):
+
         """
         Näyttää käyttäjälle ilmoituslaatikon, kun simulaatio on päättynyt.
 
         Simulaatio päättyy, jos jäljellä ei ole yhtään tartuttavaa hahmoa tai simulaatiossa ei ole jäljellä hahmoja,
         jotka voisivat saada taudin.
         """
+
         self.stop_timer()
 
+        # Muutetaan hahmojen värit haaleammiksi indikoimaan simulaation päättymistä
         for item in self.get_graphics_items():
             item.setOpacity(0.5)
 
@@ -422,13 +454,12 @@ class GUI(QtWidgets.QMainWindow):
         new_round = msg.addButton("Aloita uusi", QtWidgets.QMessageBox.AcceptRole)
         save = msg.addButton("Tallenna tiedot", QtWidgets.QMessageBox.ActionRole)
         close = msg.addButton("Sulje", QtWidgets.QMessageBox.RejectRole)
-        #msg.setDefaultButton()
 
         msg.exec_()
         if msg.clickedButton() == new_round:
             self.start_again()
         if msg.clickedButton() == close:
-            # Jotta simulaatiota ei voisi "ajaa" muutoin kuin valitsemalla "Aloita alusta"
+            # Jotta simulaatiota ei voisi "ajaa" muutoin kuin valitsemalla Aloita alusta:
             self.start_button.setEnabled(False)
             self.stop_button.setEnabled(False)
         if msg.clickedButton() == save:
@@ -437,6 +468,9 @@ class GUI(QtWidgets.QMainWindow):
             self.stop_button.setEnabled(False)
 
     def save_stats_to_file(self):
+        """
+        Avaa tiedostonhallinta, jotta käyttäjä voi tallentaa simulaation tiedot.
+        """
         file_filter = 'Data File (*.csv))'
         filename = QtWidgets.QFileDialog.getSaveFileName(self, 'Tallenna simulaation tiedot', filter=file_filter)
         if not filename[0] == '':
@@ -447,7 +481,7 @@ class GUI(QtWidgets.QMainWindow):
 
     def show_info_text(self):
         """
-        Käyttäjän painaessa Help-nappia näyttää ikkunan, joka sisältää ohjeita simulaation ajoon.
+        Käyttäjän painaessa Ohjeet-nappia näyttää ikkunan, joka sisältää ohjeita ohjelman käyttämiseen.
         """
         self.stop_timer()
         with open("./text/info_text.txt", "rb") as f:
@@ -456,6 +490,10 @@ class GUI(QtWidgets.QMainWindow):
         QtWidgets.QMessageBox.about(self, "Ohjeet", msg_text)
 
     def start_again(self):
+        """
+        Alustaa simulaation tyhjäksi uutta simulaatiota varten.
+        """
+        self.stop_timer()
         # Poistetaan body graphichs itemit scenestä
         for item in self.get_graphics_items():
             self.scene.removeItem(item)
