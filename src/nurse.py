@@ -9,15 +9,13 @@ class Nurse(Brain):
     """
     Nurse-hahmo etsii alttiita hahmoja ja rokottaa niitä, tehden hahmot immuuneiksi sairaudelle.
 
-    Hahmo liikkuu enintään yhden ruudun verran kierroksen aikana.
-
-    Hahmo ei voi siirtyä samaan ruutuun toisen hahmon kanssa. Jos se yrittää siirtyä varattuun ruutuun,
-    se jää paikalleen.
+    Hahmo liikkuu enintään yhden ruudun verran kierroksen aikana. Hahmo ei voi siirtyä samaan ruutuun
+    toisen hahmon kanssa. Jos se yrittää siirtyä varattuun ruutuun, se jää paikalleen.
 
     Hoitaja etsii lähimmän alttiin hahmon laskemalla etäisyydet x- ja y-suunnassa ja valitsemalla
     lyhyimmän. Sen jälkeen se laskee etäisyyden kohteeseensa x- ja y-suunnissa, ja suurempi etäisyys x- tai
-    y-suunnassa vähenee yhdellä. Jos kohde muuttuu tartuttavaksi ennen kuin hoitaja ehtii sen viereiseen ruutuun, se etsii uuden
-    kohteen. Kun hoitaja on päässyt viereiseen ruutuun ja toisen hahmon rokotettu-status on
+    y-suunnassa vähenee yhdellä. Jos kohde muuttuu tartuttavaksi ennen kuin hoitaja ehtii sen viereiseen ruutuun,
+    se etsii uuden kohteen. Kun hoitaja on päässyt viereiseen ruutuun ja toisen hahmon rokotettu-status on
     muutettu, hoitaja etsii uuden kohteen.
 
     Hoitaja "näkee" 4 ruudun päähän.
@@ -37,7 +35,7 @@ class Nurse(Brain):
     def move_body(self):
         if not self.get_target():
             if self.get_new_target():
-                # Lähde uutta kohdetta kohti, paitsi jos se on vieressä jolloin rokota
+                # Lähde uutta kohdetta kohti, paitsi jos se on vieressä, jolloin rokota
                 if self.body.get_location().is_neighboring(self.get_target().get_location()):
                     self.vaccinate_target()
                     self.target = None
@@ -48,7 +46,7 @@ class Nurse(Brain):
                     if new_direction:
                         self.body.move(1, new_direction)
             else:
-                # liiku satunnaiseen suuntaan, koska uutta kohdetta ei vielä löytynyt
+                # Liiku satunnaiseen suuntaan, koska uutta kohdetta ei vielä löytynyt
                 direction_list = Direction.get_direction_list()
                 new_direction = self.random.choice(direction_list)
                 self.body.move(1, new_direction)
