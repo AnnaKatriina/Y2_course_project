@@ -6,7 +6,8 @@ from direction import Direction
 class Coordinates:
 
     """
-    Koordinaatit aina >= 0
+    Koordinaatit kuvaavat sijaintia kaksiuloitteisessa ruudukossa.
+    Metodeissa on tarkistettava, että koordinaattien x >= 0 ja y >= 0.
     """
 
     def __init__(self, x, y):
@@ -31,12 +32,15 @@ class Coordinates:
         distance_step_x = Direction.get_distance_step_x(direction)
         distance_step_y = Direction.get_distance_step_y(direction)
         new_coords = Coordinates(old_x+distance_step_x * distance, old_y+distance_step_y * distance)
-        return new_coords    # huom. new_coords voi sisältää negatiivisia arvoja
+        return new_coords    # Huom. new_coords voi sisältää negatiivisia arvoja
 
     def get_nearby_in_section(self, distance, direction):
+
         """
-        Palauttaa koordinaatit annetussa suunnassa olevassa lohkossa.
+        Palauttaa listan kaikista koordinaateista annetussa suunnassa olevassa lohkossa.
+        Lista ei sisällä negatiivisia koordinaatteja.
         """
+
         coords_in_section = []
         if direction == Direction.SOUTH:
             # y suurenee, eli alkuperäisten koordinaattien rivi ja rivit niiden alapuolelta:
@@ -52,6 +56,7 @@ class Coordinates:
                     if self.get_x() - j >= 0:
                         new_coords = Coordinates(self.get_x() - j, new_y)
                         coords_in_section.append(new_coords)
+
         if direction == Direction.NORTH:
             # y pienenee, eli alkuperäisen koordinaattien rivi ja rivit alkup. koord. yläpuolelta:
             for i in range(0, distance + 1):
@@ -64,8 +69,9 @@ class Coordinates:
                         if self.get_x() - j >= 0:
                             new_coords = Coordinates(self.get_x() - j, new_y)
                             coords_in_section.append(new_coords)
+
         if direction == Direction.WEST:
-            # x pienenee, eli alkuperäisen koordinaattien rivi ja rivit alkup. koord. vasemmalta puolelta:
+            # x pienenee, eli alkuperäisten koordinaattien saraje ja sarakkeet alkup. koord. vasemmalta puolelta:
             for i in range(0, distance + 1):
                 if self.get_x() - i >= 0:
                     new_x = self.get_x() - i
@@ -76,8 +82,9 @@ class Coordinates:
                         if self.get_y() - j >= 0:
                             new_coords = Coordinates(new_x, self.get_y() - j)
                             coords_in_section.append(new_coords)
+
         if direction == Direction.EAST:
-            # x suurenee, eli alkuperäisten koordinaattien rivi ja rivit niiden alapuolelta:
+            # x suurenee, eli alkuperäisten koordinaattien sarake ja sarakkeet niiden oikealta puolelta:
             for i in range(0, distance + 1):
                 new_x = self.get_x() + i
                 for j in range(0, distance + 1):
@@ -87,9 +94,11 @@ class Coordinates:
                     if self.get_y() - j >= 0:
                         new_coords = Coordinates(new_x, self.get_y() - j)
                         coords_in_section.append(new_coords)
+
         return coords_in_section
 
     def get_adjacent(self, distance):
+
         """
         distance: ruutujen määrä (int, > 0)
         Palauttaa listan joka sisältää kaikki koordinaatit, jotka ovat enintään distance etäisyydellä näistä
@@ -148,7 +157,7 @@ class Coordinates:
                         new_coords = Coordinates(self.get_x()-j, new_y)
                         adjacent_coords.append(new_coords)
 
-        # Palautetaan lista, joka sisältää viereiset koordinaatit (ei alkuperäisiä koordinaatteja)
+        # Palautetaan lista, joka sisältää lähellä olevat koordinaatit (ei alkuperäisiä koordinaatteja)
         return adjacent_coords
 
     def is_neighboring(self, coordinates):
@@ -196,5 +205,3 @@ class Coordinates:
         Palauttaa koordinaatit tekstinä muodossa (x, y).
         """
         return '({:.0f}, {:.0f})'.format(self.get_x(), self.get_y())
-
-
