@@ -6,10 +6,10 @@ class Avoider(Brain):
     """
     Välttelijä yrittää pysyä aina vähintään 3 ruudun (aivastustartuntaetäisyys on 2 ruutua)
     päässä hahmosta, joka on tartuttava. Toteutetaan tämä algoritmilla, joka ensin tarkistaa,
-    onko tietyllä etäisyydellä x- tai y- suunnassa tartuttavia hahmoja.
-
-    Jos esimerkiksi x-suunnassa on tartuttava hahmo, välttelijä yrittää siirtyä x-suunnassa toiseen suuntaan.
-    Jos tällä tavalla hahmo siirtyisi lähemmäs tai yhtä lähelle tartuttavaa hahmoa, se jää paikalleen.
+    onko tietyllä etäisyydellä tartuttavia hahmoja. Välttelijä käy läpi kaikki mahdolliset ruudut, joihin se voi
+    siirtyä, ja laskee, mikä on etäisyys tartuttaviin hahmoihin tässä ruudussa. Välttelijä valitsee sen ruudun, jossa
+    etäisyys tartuttaviin hahmoihin on suurin. Jos uutta suuntaa tai tartuttavia hahmoja ei löydy, hahmo pysyy
+    paikallaan.
 
     Välttelijä näkee kolmen ruudun päähän.
 
@@ -18,15 +18,14 @@ class Avoider(Brain):
         super().__init__(body)
 
     def move_body(self):
-        # Jos uutta suuntaa ei löydy:
-        # Pysy paikallaan
+        # Jos uutta suuntaa ei löydy, pysyy paikallaan
         next_direction = self.determine_direction()
         if next_direction:
             self.body.move(1, next_direction)
 
     def get_nearby_infected(self):
         """
-        Palauttaa listan 3x3 kokoisen neliön sisällä olevista sairaista hahmoista.
+        Palauttaa listan 3x3 ruudun kokoisen neliön sisällä olevista sairaista hahmoista.
 
         Huom. lista voi olla myös tyhjä, jos neliön sisällä ei ole sairastuneita hahmoja.
         """
@@ -50,7 +49,7 @@ class Avoider(Brain):
         if not infected_list:
             return None
         for direction in Direction.get_direction_list():
-            # laske summa etäisyyksistä kaikkiin 3x3 neliön sisällä oleviin hahmoihin
+            # laske summa etäisyyksistä kaikkiin 3x3 kokoisen neliön sisällä oleviin hahmoihin
             new_location = current_location.get_coords_in_direction(1, direction)
             distance_sum = 0
             for person in infected_list:
