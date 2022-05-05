@@ -1,14 +1,17 @@
 class Square:
+
     """
     Simulaation maailma on jaettu ruutuihin.
-    Jokaisessa ruudussa voi olla vain yksi hahmo.
+    Jokaisessa ruudussa voi olla vain yksi hahmo, tai ruutu voi olla tyhjä.
     """
 
     def __init__(self):
-        self.body = None # None, jos ruutu on tyhjä
+        self.body = None    # None, jos ruutu on tyhjä
 
     def is_empty(self):
-        # True, jos ruutu on tyhjä
+        """
+        Palauttaa True, jos ruutu on tyhjä
+        """
         return self.body is None
 
     def add_body(self, body):
