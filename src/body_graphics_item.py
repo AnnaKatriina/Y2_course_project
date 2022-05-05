@@ -1,10 +1,13 @@
-from PyQt5 import QtWidgets, QtGui, QtCore
+from PyQt5 import QtWidgets, QtGui
 
 
 class BodyGraphicsItem(QtWidgets.QGraphicsEllipseItem):
+
     """
-    Tämä luokka vastaa hahmojen piirtämisestä.
+    Tämä luokka vastaa ympyrän muotoisten hahmojen piirtämisestä. Luokka sisältää metodit hahmojen paikan ja
+    värin päivittämiseen simulaation edetessä. Muut hahmokuviot ovat tämän luokan alaluokkia.
     """
+
     def __init__(self, body, square_size):
         super().__init__()
 
@@ -39,22 +42,22 @@ class BodyGraphicsItem(QtWidgets.QGraphicsEllipseItem):
 
     def updateColor(self):
         if self.body.is_vaxxed():
-            color = QtGui.QColor(255, 255, 102) # keltainen
+            color = QtGui.QColor(255, 255, 102)     # keltainen
             brush = QtGui.QBrush(color)
             self.setBrush(brush)
         elif self.body.is_contagious():
-            color = QtGui.QColor(76, 153, 0)    # vihreä
+            color = QtGui.QColor(76, 153, 0)        # vihreä
             brush = QtGui.QBrush(color)
             self.setBrush(brush)
         elif self.body.is_infected():
-            color = QtGui.QColor(153, 0, 76)    # tummanpunainen
+            color = QtGui.QColor(153, 0, 76)        # tummanpunainen
             brush = QtGui.QBrush(color)
             self.setBrush(brush)
         elif self.body.is_healed():
-            color = QtGui.QColor(153, 204, 255)  # vaaleansininen
+            color = QtGui.QColor(153, 204, 255)     # vaaleansininen
             brush = QtGui.QBrush(color)
             self.setBrush(brush)
-        else:
-            color = QtGui.QColor(0, 76, 153)    # sininen
+        else:                                       # Hahmo on altis taudille
+            color = QtGui.QColor(0, 76, 153)        # sininen
             brush = QtGui.QBrush(color)
             self.setBrush(brush)
