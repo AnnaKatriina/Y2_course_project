@@ -1,28 +1,27 @@
 # Y2_2022_80100 Tartuntatauti
 
-## Checkpoint2
+## Esittely
 
-## Tämänhetkiset ominaisuudet
+## Tiedosto- ja kansiorakenne
 
- - Ohjelmassa on toteutettu erilaisia luokkia, jotka kuvaavat simulaation osa-alueita. Pohjana on käytetty 
-   joiltakin osin harjoituksien robottimaailmaa.
-   
- - Ohjelman luokissa on erilaisia metodeja, joilla voidaan esim. hakea viereisiä koordinaatteja, muuttaa 
-   hahmon attribuutteja tai asettaa hahmo maailmaan.
-   
-- Simulaatiossa on tällä hetkellä yksi hahmotyyppi (Careless-luokka), joka liikkuu tilassa satunnaisesti. 
-- Hahmojen värikoodit ovat: sininen - terve, tummanpunainen - sairastunut, vihreä - tartuttava, keltainen - rokotettu
-- Kuolleet hahmot jäävät toistaiseksi simulaatioon paikoilleen (tarkoituksena on, että ne poistuvat näkymästä)
+  - Projektin koodi on kansiossa src. Kansio sisältää alikansiot pictures, text
+    ja saved_files. pictures-kansio sisältää kuvatiedostot, joita käytetään ohjelman
+    valikossa. text-kansiossa on info_text.txt-tiedosto, joka sisältää käyttäjän ohjeet.
+    saved_files-kansiossa on väliaikainen tallennustiedosto, johon tallentuu jokaisella 
+    simulaation kierroksella tietoja kyseisestä kierroksesta. 
 
- ## Käyttöohje
+## Asennusohje
 
- - Ohjelman voi ajaa, mutta siinä ei ole vielä kaikkia suunniteltuja toiminnallisuuksia. 
-   Käyttäjä ei voi vielä alustaa simulaatiota itse.
--  Ohjelma käynnistetään ajamalla tiedosto main.py. Simulaatiossa on valmiina kaksi hahmoa, joista toisella on
-aluksi tartuntatauti. Simulaation kierroksia voi läpikäydä klikkaamalla "Uusi kierros".
+  - Ohjelma tarvitsee PyQt5-kirjastoa. 
+  - Kooditiedostojen kanssa samassa kansiossa tulee olla edellämainitut 
+    kansiot (sisältöineen), jotta ohjelma toimii oikein. 
 
- ## Aikataulu
 
- - Projektiin on käytetty aikaa noin 20 tuntia
-- Seuraavaksi on tarkoitus hioa graafista käyttöliittymää ja simulaation alustusta sekä toteuttaa loput hahmotyypit
- 
+## Käyttöohje
+
+  - Ohjelma ajetaan ajamalla tiedosto main.py. Sen jälkeen ohjelmalle
+    voi antaa syötteitä ja komentoja graafisen käyttöliittymän kautta. 
+  - Syötä ensin haluamasi tartuntataudin ominaisuudet tai käytä oletusarvoja.
+    Sen jälkeen syötä kenttiin haluamasi määrät kutakin hahmotyyppiä. 
+    Lopuksi syötä sairastuneiden määrä ja random seed ja valitse Alusta simulaatio.
+    Simulaation voi aloittaa tai pysäyttää Start- ja Stop- nappeja painamalla. 
