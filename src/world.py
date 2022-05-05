@@ -13,19 +13,19 @@ from partier import Partier
 class World:
 
     def __init__(self, disease, width, height, seed):
-        # Maailman korkeus ja leveys ilmoitetaan ruutujen määränä
+        # Maailman korkeus ja leveys ilmoitetaan ruutujen määränä:
         self.width = width
         self.height = height
         # Alustetaan maailman ruudut kaksiuloitteisena listana:
         self.squares = [[Square() for j in range(self.height)] for i in range(self.width)]
-        self.people = []            # maailmassa olevat hahmot
-        self.disease = disease    # simulaation sairaus, Disease-olio
+        self.people = []            # Maailmassa olevat hahmot
+        self.disease = disease      # Simulaation sairaus, Disease-olio
 
         self.removed_people = []
         self.number_removed = 0
 
-        self.header_saved = False
-        self.simulation_round = 0
+        self.header_saved = False   # Onko tallennustiedoston ylin rivi tallennettu?
+        self.simulation_round = 0   # Kierrosluku tallennustiedostoa varten
 
         self.random = random.Random(seed)
 
@@ -85,32 +85,33 @@ class World:
             return False
 
     def add_person(self, body, location, facing):
+        # Lisää hahmon maailmaan:
         if body.set_world(self, location, facing):
             self.people.append(body)
-            self.get_square(location).add_body(body) # se, onko ruutu vapaana, tarkistetaan set_worldissa
+            self.get_square(location).add_body(body)    # se, onko ruutu tyhjä, tarkistetaan set_worldissa
         else:
             return False
 
     def add_several_people(self, careless_number, nurse_number, avoider_number, partier_number):
+
         """
         Alustaa simulaatioon useita hahmoja satunnaisiin sijainteihin.
         """
-        #seed = 72   # vaihtoehto: käyttäjän määrittämä seed?
-        #random.seed(seed)
+        # Kaikki mahdolliset koordinaatit:
         coords_list = Coordinates.get_all_coords(self.height, self.width)
         for i in range(careless_number):
             coordinates = self.random.choice(coords_list)
+            # Poistetaan koordinaatit listasta, jotta hahmoja ei yritetä lisätä samaan ruutuun
             coords_list.remove(coordinates)
-            body = Body(i+42)
-            brain = Careless(body, i+42)
+            body = Body(i + 42)
+            brain = Careless(body, i + 24)
             body.set_brain(brain)
             self.add_person(body, coordinates, Direction.SOUTH)
-            # body.infect()   toimii vasta kun body on lisätty worldiin!!
         for j in range(nurse_number):
             coordinates = self.random.choice(coords_list)
             coords_list.remove(coordinates)
             body = Body(j + 32)
-            brain = Nurse(body, j + 32)
+            brain = Nurse(body, j + 79)
             body.set_brain(brain)
             self.add_person(body, coordinates, Direction.SOUTH)
         for k in range(avoider_number):
@@ -123,21 +124,22 @@ class World:
         for k in range(partier_number):
             coordinates = self.random.choice(coords_list)
             coords_list.remove(coordinates)
-            body = Body(k + 62)
+            body = Body(k + 98)
             brain = Partier(body)
             body.set_brain(brain)
             self.add_person(body, coordinates, Direction.SOUTH)
 
     def infect_several_people(self, number_infected):
+
         """
         Käytetään simulaation alustuksessa. Käyttäjä antaa määrän, ja metodi valitsee satunnaisesti maailmasta
         hahmot, jotka sairastuvat.
         """
-        #seed = 72   # vaihtoehto: käyttäjän määrittämä seed??
-        #random.seed(seed)
+
         i = 0
         people_list = self.get_people()
-        # Estetään ohjelman joutuminen ikuiseen looppiin:
+        # Estetään ohjelman joutuminen ikuiseen looppiin, jos käyttäjä yrittää
+        # valita enemmän sairastuneita kuin simulaatiossa on hahmoja
         if len(people_list) < number_infected:
             number_infected = len(people_list)
         while i < number_infected:
@@ -184,15 +186,13 @@ class World:
             else:
                 i += 1
 
-        # Palautusarvo, joka kertoo jatkuuko simulaatio (tartuttavia jäljellä) vai ei
-        # (kaikki saaneet taudin/ei tartuttavia jäljellä)
         # Onko simulaatiossa jäljellä sairastuneita henkilöitä?
         infected_found = False
         for person in self.people:
             if person.is_infected():
                 infected_found = True
                 break
-        # Jos on, tarkistaa ovatko kaikki hahmot joko infected, healed tai vaccinated, jolloin simulaatio ei jatku,
+        # Jos on, tarkista ovatko kaikki hahmot joko infected, healed tai vaccinated, jolloin simulaatio ei jatku,
         # vaikka sairastuneita on simulaatiossa
         if infected_found:
             for person in self.people:
@@ -201,18 +201,20 @@ class World:
                     return True
             return False
         else:
-            # sairastuneita ei löytynyt -> simulaatio päättyy
+            # Sairastuneita ei löytynyt -> simulaatio päättyy
             return False
 
     def save_stats(self):
+
         """
         Tallentaa simulaation tiedot joka kierrokselta .csv-tiedostoon. Tiedosto tyhjennetään
         ennen kuin siihen kirjoitetaan tietoja. Käyttäjän niin halutessa tiedot tallennetaan käyttäjän valitsemaan
         toiseen tiedostoon.
 
-        tartuntatautisimulaatio_stats_storage.csv: tiedosto, joka tallentaa aina kuluvan simulaation tiedot kierroksittain.
-        Aloitettaessa uusi simulaatio tiedosto tyhjennetään.
+        tartuntatautisimulaatio_stats_storage.csv: tiedosto, joka tallentaa aina kuluvan simulaation tiedot
+        kierroksittain. Aloitettaessa uusi simulaatio tiedosto tyhjennetään.
         """
+
         with open('./saved_files/tartuntatautisimulaatio_stats_storage.csv', 'a', encoding='UTF8', newline='') as file:
             if not self.header_saved:
                 header = ['kierros', 'sairastuneita', 'parantuneita', 'menehtyneitä', 'rokotettuja']
@@ -237,4 +239,5 @@ class World:
                 if body.is_vaxxed():
                     vaxxed += 1
             simulation_round = self.simulation_round
-            file.write(str(simulation_round) + ',' + str(infected) + ',' + str(healed) + ',' + str(dead) + ',' + str(vaxxed) + '\n')
+            file.write(str(simulation_round) + ',' + str(infected) + ',' + str(healed) + ',' +
+                       str(dead) + ',' + str(vaxxed) + '\n')
